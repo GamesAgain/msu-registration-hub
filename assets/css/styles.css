@@ -1,205 +1,264 @@
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&display=swap');
 
+/* ===== สีและค่ากลาง — อยากเปลี่ยนโทน แก้ตรงนี้ ===== */
 :root {
-    --msu-yellow: #f2c94c;
-    --msu-gold: #d6a900;
-    --ink: #242424;
-    --muted: #667085;
+    --msu-yellow: #ffc83d;
+    --msu-gold: #e5a900;
+    --ink: #1f2228;
+    --muted: #5f6672;
     --surface: #fff;
-    --canvas: #f5f6f7;
-    --line: #e6e8eb;
-    --soft-yellow: #fff7dc;
-    --dark: #25282d;
+    --canvas: #f3f4f6;
+    --line: #e3e5e9;
+    --soft-yellow: #fff3cc;
+    --dark: #2a2e35;
     --green: #18794e;
-    --shadow: 0 8px 28px rgba(24, 32, 44, .07);
-    --radius: 18px
+    --shadow: 0 16px 36px rgba(31, 34, 40, .12);
+    --shadow-soft: 0 1px 2px rgba(31, 34, 40, .04), 0 4px 14px rgba(31, 34, 40, .05);
+    --radius: 20px;
+    --bs-link-color-rgb: 122, 87, 0;
+    --bs-link-hover-color-rgb: 31, 34, 40
 }
 
-* {
-    box-sizing: border-box
-}
+* { box-sizing: border-box }
 
 body {
     font-family: 'IBM Plex Sans Thai', sans-serif;
     background: var(--canvas);
     color: var(--ink);
-    font-size: 15px;
-    line-height: 1.65
+    font-size: 16.5px;
+    line-height: 1.7
 }
 
-a {
-    color: #745900;
-    text-decoration: none
+a { color: #7a5700; text-decoration: none }
+a:hover { color: var(--ink) }
+
+:is(a, button, input, select, textarea):focus-visible {
+    outline: 3px solid var(--msu-gold);
+    outline-offset: 2px
 }
 
-a:hover {
-    color: #4c3b00;
-    text-decoration: underline
-}
+/* ===== เมนูบน ===== */
+#siteHeader { position: sticky; top: 0; z-index: 1030 }
 
 .navbar {
-    background: #fff;
-    border-bottom: 1px solid var(--line);
-    box-shadow: 0 2px 10px rgba(0, 0, 0, .025)
+    background: rgba(255, 255, 255, .9);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line)
 }
 
 .brand-mark {
-    width: 42px;
-    height: 42px;
-    border-radius: 13px;
+    width: 160px;
+    height: 40px;
+    /*border-radius: 12px;*/
     background: var(--msu-yellow);
     display: grid;
     place-items: center;
-    color: #302600;
-    font-weight: 800;
-    font-size: 18px
-}
-
-.brand-name {
+    color: var(--ink);
     font-weight: 700;
-    line-height: 1.2;
-    color: var(--ink)
+    font-size: 14px;
+    flex: 0 0 auto;
+    overflow: hidden;
+    transform: translate(0px, +2px); /* ขยับเฉพาะโลโก้: (ซ้าย-/ขวา+, ขึ้น-/ลง+) */
+}
+.brand-mark img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block
 }
 
-.brand-sub {
-    font-size: 11px;
-    color: var(--muted)
-}
+.brand-name { font-weight: 700; line-height: 1.2; color: var(--ink) }
+.brand-sub { font-size: 13px; color: var(--muted) }
 
 .nav-link {
     font-weight: 500;
-    color: #555 !important;
-    padding: .65rem .8rem !important;
-    border-radius: 10px
+    color: var(--muted) !important;
+    padding: .5rem 1rem !important;
+    border-radius: 99px
 }
 
-.nav-link.active,
-.nav-link:hover {
-    background: var(--soft-yellow);
-    color: #594500 !important
-}
+.nav-link:hover { background: var(--canvas); color: var(--ink) !important }
+.nav-link.active { background: var(--dark); color: var(--msu-yellow) !important }
+
+/* ===== ปุ่ม ===== */
+.btn { border-radius: 99px; font-weight: 600 }
 
 .btn-msu {
+    --bs-btn-disabled-bg: var(--line);
+    --bs-btn-disabled-border-color: var(--line);
+    --bs-btn-disabled-color: #6b7280;
     background: var(--msu-yellow);
     border-color: var(--msu-yellow);
-    color: #302600;
-    font-weight: 600
+    color: var(--ink)
 }
 
-.btn-msu:hover {
-    background: #e8b92e;
-    border-color: #e8b92e;
-    color: #211a00
-}
+.btn-msu:hover,
+.btn-msu:active { background: var(--msu-gold) !important; border-color: var(--msu-gold) !important; color: var(--ink) !important }
 
-.btn-dark-soft {
-    background: var(--dark);
-    color: #fff;
-    border-color: var(--dark)
-}
+.btn-dark-soft { background: var(--dark); color: #fff; border-color: var(--dark) }
+.btn-dark-soft:hover,
+.btn-dark-soft:active { background: #454b55 !important; border-color: #454b55 !important; color: #fff !important }
 
-.btn-dark-soft:hover {
-    background: #111;
-    color: #fff
-}
-
+/* ===== Hero หน้าแรก ===== */
 .hero {
-    background: linear-gradient(115deg, #fff4c7 0%, #fff9e8 55%, #f7f7f4 100%);
-    border: 1px solid #f1e4b9;
-    border-radius: 26px;
-    padding: clamp(26px, 5vw, 56px);
     position: relative;
-    overflow: hidden
+    overflow: hidden;
+    background: linear-gradient(125deg, #fff 0%, #fffaea 55%, #fff0bd 100%);
+    border: 1px solid #f0e2ad;
+    border-radius: 28px;
+    padding: clamp(22px, 4vw, 48px);
+    box-shadow: var(--shadow-soft)
 }
-
 .hero:after {
     content: '';
     position: absolute;
-    width: 280px;
-    height: 280px;
+    width: 320px;
+    height: 320px;
+    right: -90px;
+    top: -110px;
     border-radius: 50%;
-    right: -75px;
-    top: -100px;
-    background: rgba(242, 201, 76, .18)
+    background: radial-gradient(circle, rgba(255, 200, 61, .28) 0%, rgba(255, 200, 61, 0) 70%);
+    pointer-events: none
 }
+.hero > * { position: relative; z-index: 1 }
 
-.hero>* {
-    position: relative;
-    z-index: 1
+.hero-highlights {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px dashed #e9d999
 }
+.hero-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #5a4a14;
+    background: rgba(255, 255, 255, .75);
+    border: 1px solid #efe0a5;
+    border-radius: 99px;
+    padding: 5px 13px
+}
+.hero-pill svg { width: 15px; height: 15px; color: #9c7200 }
 
-.eyebrow {
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: .04em;
-    color: #806400
-}
+.eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .06em; color: #755600 }
 
 .hero h1 {
-    font-size: clamp(27px, 4vw, 42px);
+    font-size: clamp(30px, 4.5vw, 46px);
     font-weight: 700;
-    line-height: 1.3;
-    max-width: 720px
+    line-height: 1.35
 }
 
-.hero p {
-    color: #5e5a4d;
-    max-width: 650px
-}
+.hero p { color: #4b515c; max-width: 620px; font-size: 17px }
+.hero .tag { background: #fff; border: 1px solid #e6d488; color: var(--ink) }
+.hero .tag:hover { background: var(--msu-yellow); border-color: var(--msu-yellow) }
 
 .search-wrap {
     background: #fff;
-    border: 1px solid #e7e2d2;
-    border-radius: 15px;
+    border-radius: 99px;
     padding: 7px;
     display: flex;
     gap: 8px;
-    box-shadow: 0 8px 24px rgba(91, 72, 0, .07);
+    border: 2px solid #d9dbe0;
+    box-shadow: 0 8px 22px rgba(31, 34, 40, .08);
     max-width: 760px
 }
 
 .search-wrap input {
     border: 0 !important;
     box-shadow: none !important;
-    padding: 12px 14px
+    border-radius: 99px !important;
+    padding: 12px 18px
 }
 
-.search-wrap .btn {
-    white-space: nowrap
+.search-wrap:focus-within { outline: 3px solid var(--msu-yellow) }
+.search-wrap .btn { white-space: nowrap }
+
+/* ===== หัวข้อ ===== */
+.section-title { font-weight: 700; font-size: 23px }
+
+.section-title:after {
+    content: '';
+    display: block;
+    width: 36px;
+    height: 4px;
+    margin-top: 6px;
+    border-radius: 4px;
+    background: var(--msu-yellow)
 }
 
-.section-title {
-    font-weight: 700;
-    font-size: 22px
+.section-sub { color: var(--muted); font-size: 15px }
+.section-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 99px;
+    background: #fff;
+    border: 1px solid var(--line);
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 600;
+    transition: .2s
 }
+.section-link:hover { background: var(--soft-yellow); border-color: var(--msu-gold); color: var(--ink) }
 
-.section-sub {
-    color: var(--muted);
-    font-size: 13px
+.channel-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+    margin: 0 -10px;
+    border-radius: 14px;
+    border: 1px solid transparent;
+    transition: background-color .18s, border-color .18s, transform .18s
 }
+.channel-link:hover {
+    background: #fffcf2;
+    border-color: #f0e2ad;
+    transform: translateX(3px)
+}
+.channel-link .icon-box { width: 40px; height: 40px; border-radius: 12px }
 
+/* ===== การ์ด ===== */
 .card-soft,
 .service-card,
 .panel {
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: var(--radius);
-    box-shadow: 0 3px 15px rgba(25, 32, 45, .025)
+    box-shadow: var(--shadow-soft)
 }
 
 .service-card {
     height: 100%;
-    padding: 20px;
-    transition: .2s ease;
+    padding: 22px;
     display: flex;
-    flex-direction: column
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    transition: transform .2s, box-shadow .2s
 }
 
-.service-card:hover {
-    transform: translateY(-3px);
-    box-shadow: var(--shadow);
-    border-color: #e8d58c
+.service-card:before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 4px;
+    background: var(--msu-yellow);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .25s
 }
+
+.service-card:hover { transform: translateY(-4px); box-shadow: var(--shadow) }
+.service-card:hover:before { transform: scaleX(1) }
+.service-card h3 { font-size: 17px; font-weight: 700; margin: 15px 0 7px }
+.service-card p { font-size: 15px; color: var(--muted); margin-bottom: 16px; flex: 1 }
 
 .icon-box {
     width: 46px;
@@ -208,161 +267,105 @@ a:hover {
     background: var(--soft-yellow);
     display: grid;
     place-items: center;
-    color: #765b00;
+    color: #6f5000;
     flex: 0 0 auto
 }
 
-.icon-box svg {
-    width: 22px;
-    height: 22px
-}
-
-.service-card h3 {
-    font-size: 17px;
-    font-weight: 700;
-    margin: 15px 0 7px
-}
-
-.service-card p {
-    font-size: 13px;
-    color: var(--muted);
-    margin-bottom: 16px;
-    flex: 1
-}
+.icon-box svg { width: 22px; height: 22px }
 
 .tag {
     display: inline-flex;
     align-items: center;
-    padding: 4px 10px;
+    padding: 4px 12px;
     border-radius: 99px;
-    background: #f1f2f4;
-    color: #505866;
-    font-size: 11px;
+    background: #eceef1;
+    color: #454c59;
+    font-size: 13px;
     font-weight: 600
 }
 
-.tag-yellow {
-    background: #fff2c2;
-    color: #715600
-}
-
-.tag-green {
-    background: #e7f5ed;
-    color: #17633f
-}
+.tag-yellow { background: var(--soft-yellow); color: #6f5000 }
+.tag-green { background: #e3f4eb; color: #17633f }
 
 .category-tile {
     display: flex;
     align-items: center;
     gap: 12px;
-    padding: 15px;
+    padding: 16px;
     border: 1px solid var(--line);
-    border-radius: 15px;
+    border-radius: 16px;
     background: #fff;
     color: var(--ink);
     height: 100%;
-    transition: .18s
+    box-shadow: var(--shadow-soft);
+    transition: .2s
 }
 
-.category-tile:hover {
-    border-color: #e4c65b;
-    background: #fffdf5;
-    text-decoration: none;
-    transform: translateY(-2px)
-}
+.category-tile:hover { background: var(--dark); border-color: var(--dark); color: #fff; transform: translateY(-3px) }
+.category-tile:hover :is(small, .small-muted, .text-secondary) { color: #d5d8de !important }
+.category-tile .icon-box { width: 42px; height: 42px }
+.category-tile:hover .icon-box { background: var(--msu-yellow); color: var(--ink) }
 
-.category-tile .icon-box {
-    width: 40px;
-    height: 40px
-}
-
-.page-heading {
-    padding: 28px 0 20px
-}
-
-.page-heading h1 {
-    font-size: 29px;
-    font-weight: 700
-}
-
-.breadcrumb {
-    font-size: 12px
-}
+/* ===== หัวหน้าเพจและฟอร์ม ===== */
+.page-heading { padding: 32px 0 22px }
+.page-heading h1 { font-size: 31px; font-weight: 700 }
+.breadcrumb { font-size: 14px }
 
 .form-control,
-.form-select {
-    border-color: #dfe2e6;
-    border-radius: 11px;
-    padding: .7rem .85rem
-}
+.form-select { border-color: #d8dbe0; border-radius: 12px; padding: .7rem .9rem }
+
+.input-group-text { border-color: #d8dbe0; border-radius: 12px }
 
 .form-control:focus,
-.form-select:focus {
-    border-color: #d5b33d;
-    box-shadow: 0 0 0 .2rem rgba(242, 201, 76, .2)
-}
+.form-select:focus { border-color: var(--msu-gold); box-shadow: 0 0 0 .22rem rgba(255, 200, 61, .3) }
 
 .filter-chip {
     border: 1px solid var(--line);
     background: #fff;
     border-radius: 99px;
-    padding: 7px 14px;
-    font-size: 13px;
-    color: #555
+    padding: 7px 15px;
+    font-size: 15px;
+    color: var(--muted)
 }
 
-.filter-chip.active,
-.filter-chip:hover {
-    background: #fff2c2;
-    border-color: #e7cb66;
-    color: #5d4800
-}
+.filter-chip:hover { border-color: var(--msu-gold); color: var(--ink) }
+.filter-chip.active { background: var(--dark); border-color: var(--dark); color: var(--msu-yellow) }
 
+/* ===== หน้ารายละเอียดบริการ ===== */
 .detail-hero {
     background: #fff;
     border: 1px solid var(--line);
+    border-top: 6px solid var(--msu-yellow);
     border-radius: 22px;
-    padding: 28px
+    padding: 30px;
+    box-shadow: var(--shadow-soft)
 }
 
-.step-row {
-    display: flex;
-    gap: 14px;
-    padding: 13px 0;
-    border-bottom: 1px solid #eef0f2
-}
-
-.step-row:last-child {
-    border: 0
-}
+.step-row { display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid #eef0f2 }
+.step-row:last-child { border: 0 }
 
 .step-no {
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
-    background: var(--soft-yellow);
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    background: var(--dark);
     display: grid;
     place-items: center;
     font-weight: 700;
-    color: #765b00;
+    color: var(--msu-yellow);
     flex: 0 0 auto
 }
 
-.side-sticky {
-    position: sticky;
-    top: 90px
-}
+.side-sticky { position: sticky; top: 90px }
 
-.admin-shell {
-    background: #f3f4f6;
-    min-height: calc(100vh - 70px)
-}
+/* ===== Admin ===== */
+.admin-shell { background: var(--canvas); min-height: calc(100vh - 70px) }
 
 .admin-sidebar {
-    background: #25282d;
+    background: var(--dark);
     color: #fff;
-    border-radius: 18px;
-    padding: 18px;
+    border-radius: var(--radius);
+    padding: 20px;
     height: 100%
 }
 
@@ -370,183 +373,399 @@ a:hover {
     display: flex;
     gap: 10px;
     align-items: center;
-    color: #d9dce1;
-    padding: 10px 12px;
-    border-radius: 10px;
-    font-size: 13px
+    color: #dde0e5;
+    padding: 10px 13px;
+    margin-bottom: 3px;
+    border-radius: 12px;
+    font-size: 15px
 }
 
-.admin-sidebar a.active,
-.admin-sidebar a:hover {
-    background: #3a3d42;
-    color: #ffe28a;
-    text-decoration: none
-}
+.admin-sidebar a:hover { background: #3b4049; color: #fff }
+.admin-sidebar a.active { background: var(--msu-yellow); color: var(--ink); font-weight: 600 }
 
 .stat-card {
-    padding: 18px;
-    border-radius: 16px;
+    padding: 20px;
+    border-radius: 18px;
     background: #fff;
-    border: 1px solid var(--line)
+    border: 1px solid var(--line);
+    border-left: 5px solid var(--msu-yellow);
+    box-shadow: var(--shadow-soft)
 }
 
-.stat-value {
-    font-size: 28px;
-    font-weight: 700
-}
+.stat-value { font-size: 32px; font-weight: 700; line-height: 1.3 }
 
 .table thead th {
-    font-size: 12px;
-    color: #667085;
-    background: #f8f9fa;
+    font-size: 14px;
+    color: var(--muted);
+    background: #f3f4f6;
     font-weight: 600;
     white-space: nowrap
 }
 
-.table td {
-    vertical-align: middle;
-    font-size: 13px
-}
+.table td { vertical-align: middle; font-size: 15px }
 
+/* ===== ตัวช่วยแนะนำบริการ ===== */
 .wizard-option {
     display: block;
     width: 100%;
     text-align: left;
-    border: 1px solid var(--line);
+    border: 2px solid var(--line);
     background: #fff;
-    border-radius: 15px;
-    padding: 16px;
+    border-radius: 16px;
+    padding: 16px 18px;
     margin-bottom: 10px;
+    color: var(--ink);
+    transition: .18s
+}
+
+.wizard-option:hover { border-color: var(--msu-yellow) }
+.wizard-option.selected { border-color: var(--msu-gold); background: var(--soft-yellow) }
+.wizard-option strong { display: block }
+.wizard-option small { color: var(--muted) }
+
+.progress { height: 8px; background: #e6e8eb; border-radius: 99px }
+.progress-bar { background: var(--msu-yellow); border-radius: 99px }
+
+/* ===== ท้ายหน้าและอื่น ๆ ===== */
+.footer {
+    background: var(--dark);
+    color: #e8e8e8;
+    border-top: 5px solid var(--msu-yellow);
+    margin-top: 64px;
+    padding: 40px 0
+}
+
+.footer a { color: var(--msu-yellow) }
+.footer-muted { color: #c0c5cd; font-size: 14px }
+
+.empty-state { text-align: center; padding: 50px 20px; color: var(--muted) }
+.empty-state svg { width: 38px; height: 38px; margin-bottom: 10px; color: #9aa1aa }
+
+.toast-container { z-index: 1090 }
+.modal-content { border: 0; border-radius: var(--radius); overflow: hidden }
+.modal-header { background: var(--soft-yellow); border-bottom: 1px solid #f1e2ab }
+
+.accordion-button { font-weight: 600 }
+.accordion-button:not(.collapsed) { background: var(--soft-yellow); color: var(--ink); box-shadow: none }
+
+.small-muted { font-size: 14px; color: var(--muted) }
+
+.notice {
+    border-left: 4px solid var(--msu-gold);
+    background: #fff9e3;
+    border-radius: 12px;
+    padding: 14px 18px;
+    font-size: 15px;
+    color: #5a4a14
+}
+
+.admin-top { background: #fff; border-bottom: 1px solid var(--line) }
+
+/* ===== ใช้งานง่าย: ปุ่มและจุดกดใหญ่ขึ้น ===== */
+html { scroll-padding-top: 90px }
+
+.btn,
+.form-control,
+.form-select,
+.nav-link,
+.filter-chip { min-height: 46px }
+
+.btn,
+.nav-link,
+.filter-chip { display: inline-flex; align-items: center; justify-content: center; gap: 8px }
+
+.btn-sm { min-height: 40px }
+.hero a.tag { min-height: 40px; padding: 6px 16px; font-size: 14px }
+.category-tile { min-height: 76px; font-size: 17px }
+.wizard-option { min-height: 72px }
+.accordion-button { min-height: 60px; font-size: 17px }
+.form-label { font-weight: 600 }
+.navbar-toggler { min-width: 46px; min-height: 46px }
+
+@media(max-width:767px) {
+    .hero { border-radius: 20px }
+    .search-wrap { display: block; border-radius: 20px }
+    .search-wrap input { width: 100% }
+    .search-wrap .btn { width: 100%; margin-top: 6px }
+    .page-heading h1 { font-size: 25px }
+    .service-card { padding: 17px }
+    .side-sticky { position: static }
+    .admin-sidebar { margin-bottom: 18px }
+    .navbar-brand { margin-right: 0 }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important }
+}
+
+/* ===== ปฏิทินกำหนดการ ===== */
+.cal-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px }
+.cal-head .btn { min-width: 44px }
+.cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px }
+.cal-dow { text-align: center; font-size: 13px; font-weight: 600; color: var(--muted); padding: 4px 0 }
+.cal-day {
+    min-height: 54px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    background: #fff;
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    cursor: pointer;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 4px 2px;
+    transition: border-color .15s, background-color .15s, transform .15s
+}
+.cal-day:hover { border-color: var(--msu-gold); background: #fffdf5; transform: translateY(-1px) }
+.cal-day.is-out { background: #f8f9fa; color: #adb5bd; border-color: #eef0f2; cursor: default }
+.cal-day.is-out:hover { border-color: #eef0f2; background: #f8f9fa; transform: none }
+.cal-day.has-event { font-weight: 600; background: #fffcf2 }
+.cal-day.today { background: var(--soft-yellow); font-weight: 700; border-color: var(--msu-gold) }
+.cal-day.picked { border: 2px solid var(--dark); box-shadow: inset 0 0 0 2px var(--msu-yellow) }
+.cal-dots { display: flex; gap: 3px; height: 8px }
+.cal-dots i { width: 8px; height: 8px; border-radius: 50%; display: block }
+.cal-list { list-style: none; padding: 0; margin: 0 }
+.cal-item { padding: 12px 0; border-bottom: 1px solid var(--line) }
+.cal-item:last-child { border: 0; padding-bottom: 0 }
+.cal-detail { font-size: 14px; color: var(--muted); white-space: pre-line }
+.cal-badge { display: inline-block; font-size: 12px; font-weight: 600; border-radius: 99px; padding: 1px 10px; margin-bottom: 4px }
+.cal-register { background: #ffc83d; color: #1f2228 }
+.cal-exam { background: #2a2e35; color: #fff }
+.cal-payment { background: #18794e; color: #fff }
+.cal-holiday { background: #b42318; color: #fff }
+.cal-other { background: #6b7280; color: #fff }
+
+.cal-legend { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line) }
+.cal-legend-item { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--muted); background: #f8f9fa; border: 1px solid var(--line); border-radius: 99px; padding: 3px 10px }
+.cal-legend-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block }
+.cal-agenda { background: #fafbfc; border: 1px solid var(--line); border-radius: 16px; padding: 18px; height: 100%; display: flex; flex-direction: column }
+.cal-agenda-scroll { max-height: 330px; overflow-y: auto; padding-right: 4px }
+.cal-empty { text-align: center; padding: 28px 12px; color: var(--muted); font-size: 14px }
+
+/* ===== หน้าข่าวและกำหนดการ ===== */
+.updates-hero {
+    background: linear-gradient(125deg, #fff 0%, #fffaea 60%, #fff2c4 100%);
+    border: 1px solid #f0e2ad;
+    border-radius: 24px;
+    padding: clamp(20px, 3vw, 32px);
+    box-shadow: var(--shadow-soft)
+}
+.update-card {
+    position: relative;
+    overflow: hidden;
+    transition: transform .2s, box-shadow .2s, border-color .2s
+}
+.update-card:before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 4px;
+    background: var(--msu-yellow);
+    opacity: .85;
+    transition: width .2s
+}
+.update-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: #e6d488 }
+.update-card:hover:before { width: 6px }
+.notice-flex { display: flex; align-items: flex-start; gap: 12px }
+.notice-flex svg { width: 20px; height: 20px; flex: 0 0 auto; margin-top: 2px; color: #9c7200 }
+.checklist-clean { list-style: none; padding: 0; margin: 0 }
+.checklist-clean li { display: flex; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px dashed var(--line); color: var(--muted); font-size: 14.5px }
+.checklist-clean li:last-child { border-bottom: 0; padding-bottom: 0 }
+.checklist-clean li svg { width: 17px; height: 17px; flex: 0 0 auto; margin-top: 3px; color: var(--msu-gold) }
+
+@media(max-width:767px) {
+    .cal-day { min-height: 46px; font-size: 13px }
+    .cal-agenda-scroll { max-height: none }
+}
+
+/* ===== ตกแต่งหน้าแรกตาม Mockup ===== */
+.hero-photo {
+    background-color: #fff;
+    background-image:
+        linear-gradient(95deg, rgba(255, 255, 255, .97) 0%, rgba(255, 255, 255, .92) 44%, rgba(255, 255, 255, .42) 100%),
+        url('../img/hero-building.jpg');
+    background-size: cover;
+    background-position: center right
+}
+.hero-photo:after { display: none }
+.hero-accent { color: #d69800 }
+.hero-search-icon {
+    display: inline-flex;
+    align-items: center;
+    padding-left: 14px;
+    color: var(--muted)
+}
+.hero-search-icon svg { width: 18px; height: 18px }
+
+.section-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 21px;
+    margin: 0
+}
+.section-bar:before {
+    content: '';
+    width: 5px;
+    height: 24px;
+    border-radius: 99px;
+    background: var(--msu-yellow);
+    flex: 0 0 auto
+}
+
+.quick-tile {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 18px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    color: var(--ink);
+    height: 100%;
+    box-shadow: var(--shadow-soft);
+    transition: transform .2s, box-shadow .2s, border-color .2s
+}
+.quick-tile:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+    border-color: var(--msu-gold);
     color: var(--ink)
 }
-
-.wizard-option:hover,
-.wizard-option.selected {
-    border-color: #d7b33a;
-    background: #fff9e5
+.quick-tile .icon-box {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: #f1f3f5;
+    color: var(--dark);
+    transition: background-color .2s, color .2s
 }
+.quick-tile:hover .icon-box { background: var(--soft-yellow); color: #6f5000 }
+.quick-tile-arrow { color: var(--muted); flex: 0 0 auto; transition: transform .2s, color .2s }
+.quick-tile:hover .quick-tile-arrow { transform: translateX(3px); color: var(--ink) }
 
-.wizard-option strong {
-    display: block
+.compact-service-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 18px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    color: var(--ink);
+    height: 100%;
+    box-shadow: var(--shadow-soft);
+    transition: transform .2s, box-shadow .2s, border-color .2s
 }
-
-.wizard-option small {
-    color: var(--muted)
+.compact-service-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+    border-color: var(--msu-gold);
+    color: var(--ink)
 }
-
-.progress {
-    height: 7px;
-    background: #eceef1
+.compact-service-card .icon-box {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: #f1f3f5;
+    color: var(--dark);
+    transition: background-color .2s, color .2s
 }
-
-.progress-bar {
-    background: #d4a900
-}
-
-.footer {
-    background: #25282d;
-    color: #e8e8e8;
-    margin-top: 64px;
-    padding: 36px 0
-}
-
-.footer a {
-    color: #f4d66f
-}
-
-.footer-muted {
-    color: #b9bec6;
-    font-size: 13px
-}
-
-.empty-state {
-    text-align: center;
-    padding: 50px 20px;
-    color: var(--muted)
-}
-
-.empty-state svg {
-    width: 38px;
-    height: 38px;
-    margin-bottom: 10px;
-    color: #9aa1aa
-}
-
-.toast-container {
-    z-index: 1090
-}
-
-.modal-content {
-    border: 0;
-    border-radius: 18px;
+.compact-service-card:hover .icon-box { background: var(--msu-yellow); color: var(--ink) }
+.compact-service-desc {
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
     overflow: hidden
 }
 
-.modal-header {
-    background: #fff9e5;
-    border-bottom: 1px solid #f1e6bf
+.home-cal .cal-dow {
+    background: var(--dark);
+    color: #fff;
+    border-radius: 8px;
+    padding: 6px 0;
+    font-size: 12.5px
 }
-
-.accordion-button {
-    font-weight: 600
+.home-cal .cal-day { min-height: 40px; border-radius: 10px; font-size: 13.5px }
+.home-cal .cal-day.today,
+.home-cal .cal-day.picked { background: var(--msu-yellow); border-color: var(--msu-gold); color: var(--ink); font-weight: 700; box-shadow: none }
+.home-cal-summary {
+    background: #f8f9fa;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-top: 14px
 }
-
-.accordion-button:not(.collapsed) {
-    background: #fff8df;
-    color: #594500;
-    box-shadow: none
+.home-cal-summary-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 13.5px;
+    color: var(--muted);
+    padding: 4px 0
 }
+.home-cal-summary-row svg { width: 15px; height: 15px; flex: 0 0 auto; margin-top: 3px; color: #755600 }
 
-.small-muted {
-    font-size: 12px;
-    color: var(--muted)
+.map-frame {
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: #eef0f2;
+    height: 235px
 }
-
-.notice {
-    border-left: 4px solid #d5ae28;
-    background: #fff9e5;
-    border-radius: 10px;
-    padding: 13px 16px;
-    font-size: 13px;
-    color: #5f501d
+.map-frame iframe { width: 100%; height: 100%; border: 0; display: block }
+.office-meta {
+    background: #f8f9fa;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px;
+    margin-top: 14px
 }
+.office-meta-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 8px
+}
+.office-meta-row svg { width: 16px; height: 16px; flex: 0 0 auto; margin-top: 3px; color: #755600 }
 
-.admin-top {
-    background: #fff;
-    border-bottom: 1px solid var(--line)
+.news-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    transition: transform .2s, box-shadow .2s
+}
+.news-card:hover { transform: translateY(-4px); box-shadow: var(--shadow) }
+.news-cover { width: 100%; height: 176px; object-fit: cover; display: block; background: #eef0f2 }
+.news-body { padding: 18px; display: flex; flex-direction: column; flex: 1 }
+.news-excerpt {
+    font-size: 14px;
+    color: var(--muted);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden
 }
 
 @media(max-width:767px) {
-    .hero {
-        border-radius: 19px
+    .hero-photo {
+        background-image:
+            linear-gradient(180deg, rgba(255, 255, 255, .96) 0%, rgba(255, 255, 255, .9) 65%, rgba(255, 255, 255, .75) 100%),
+            url('../img/hero-building.jpg');
+        background-position: center
     }
-
-    .search-wrap {
-        display: block
-    }
-
-    .search-wrap .btn {
-        width: 100%;
-        margin-top: 5px
-    }
-
-    .page-heading h1 {
-        font-size: 24px
-    }
-
-    .service-card {
-        padding: 16px
-    }
-
-    .side-sticky {
-        position: static
-    }
-
-    .admin-sidebar {
-        margin-bottom: 18px
-    }
-
-    .navbar-brand {
-        margin-right: 0
-    }
+    .hero-search-icon { display: none }
 }

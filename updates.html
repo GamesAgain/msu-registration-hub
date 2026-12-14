@@ -11,59 +11,100 @@
 
 <body>
     <div id="siteHeader"></div>
-    <main class="container">
-        <header class="page-heading">
-            <div class="breadcrumb"><a href="index.html">หน้าแรก</a> / ข่าวและกำหนดการ</div>
-            <h1>ข้อมูลและกำหนดการสำคัญ</h1>
+    <main class="container py-4">
+        <header class="updates-hero mb-4">
+            <div class="breadcrumb mb-2"><a href="index.html">หน้าแรก</a> <span class="mx-1 text-secondary">/</span> ข่าวและกำหนดการ</div>
+            <span class="eyebrow">ACADEMIC CALENDAR &amp; OFFICIAL LINKS</span>
+            <h1 class="h2 fw-bold mt-2 mb-2">ข้อมูลและกำหนดการสำคัญ</h1>
             <p class="text-secondary mb-0">รวมทางเข้าถึงแหล่งข้อมูลทางการที่เกี่ยวข้องกับการศึกษาและงานทะเบียน</p>
         </header>
-        <div class="notice mb-4">ข้อมูลในหน้านี้เป็นลิงก์รวมไปยังเว็บไซต์ต้นทาง ไม่ได้ดึงประกาศแบบเรียลไทม์
-            กรุณาตรวจสอบวันที่และฉบับประกาศจากหน่วยงานก่อนใช้งาน</div>
-        <div class="row g-3">
+
+        <div class="notice notice-flex mb-4">
+            <i data-lucide="info"></i>
+            <div>ข้อมูลในหน้านี้เป็นลิงก์รวมไปยังเว็บไซต์ต้นทาง ไม่ได้ดึงประกาศแบบเรียลไทม์ กรุณาตรวจสอบวันที่และฉบับประกาศจากหน่วยงานก่อนใช้งาน</div>
+        </div>
+
+        <div id="publicCalendar" class="mb-4"></div>
+
+        <div class="row g-3 align-items-start">
             <div class="col-lg-8">
-                <section class="panel p-4 mb-3">
-                    <div class="d-flex gap-3"><span class="icon-box"><i data-lucide="calendar-days"></i></span>
-                        <div class="flex-grow-1"><span class="tag tag-yellow">กำหนดการ</span>
-                            <h2 class="h5 fw-bold mt-2">ปฏิทินการศึกษา</h2>
-                            <p class="text-secondary">ตรวจสอบช่วงเวลาลงทะเบียน วันเปิดภาคเรียน วันสอบ
-                                และกำหนดการสำคัญของแต่ละภาคเรียน</p><a href="services.html?category=ปฏิทิน"
-                                class="btn btn-outline-dark btn-sm rounded-pill">ดูคู่มือที่เกี่ยวข้อง</a>
+                <div class="d-flex justify-content-between align-items-end mb-3">
+                    <div>
+                        <h2 class="section-title mb-1">ช่องทางและข้อมูลอ้างอิง</h2>
+                        <p class="section-sub mb-0">เข้าถึงปฏิทินการศึกษา ประกาศ และระบบบริการออนไลน์</p>
+                    </div>
+                </div>
+
+                <section class="panel update-card p-4 mb-3">
+                    <div class="d-flex flex-column flex-sm-row gap-3 align-items-start">
+                        <span class="icon-box"><i data-lucide="calendar-days"></i></span>
+                        <div class="flex-grow-1">
+                            <span class="tag tag-yellow">กำหนดการ</span>
+                            <h2 class="h5 fw-bold mt-2 mb-2">ปฏิทินการศึกษา</h2>
+                            <p class="text-secondary mb-3">ตรวจสอบช่วงเวลาลงทะเบียน วันเปิดภาคเรียน วันสอบ และกำหนดการสำคัญของแต่ละภาคเรียน</p>
+                            <a href="services.html?category=ปฏิทิน" class="btn btn-outline-dark btn-sm rounded-pill px-3">
+                                ดูคู่มือที่เกี่ยวข้อง <i data-lucide="arrow-up-right"></i>
+                            </a>
                         </div>
                     </div>
                 </section>
-                <section class="panel p-4 mb-3">
-                    <div class="d-flex gap-3"><span class="icon-box"><i data-lucide="megaphone"></i></span>
-                        <div class="flex-grow-1"><span class="tag tag-yellow">ประกาศ</span>
-                            <h2 class="h5 fw-bold mt-2">ประกาศจากกองทะเบียนและประมวลผล</h2>
-                            <p class="text-secondary">ตรวจสอบประกาศ คำชี้แจง และข่าวสารจากหน่วยงานโดยตรง</p><a
-                                href="https://regpr.msu.ac.th/" target="_blank"
-                                class="btn btn-msu btn-sm rounded-pill">เปิดเว็บไซต์กองทะเบียน <i
-                                    data-lucide="external-link"></i></a>
+
+                <section class="panel update-card p-4 mb-3">
+                    <div class="d-flex flex-column flex-sm-row gap-3 align-items-start">
+                        <span class="icon-box"><i data-lucide="megaphone"></i></span>
+                        <div class="flex-grow-1">
+                            <span class="tag tag-yellow">ประกาศ</span>
+                            <h2 class="h5 fw-bold mt-2 mb-2">ประกาศจากกองทะเบียนและประมวลผล</h2>
+                            <p class="text-secondary mb-3">ตรวจสอบประกาศ คำชี้แจง และข่าวสารจากหน่วยงานโดยตรง</p>
+                            <a href="https://regpr.msu.ac.th/" target="_blank" rel="noopener" class="btn btn-msu btn-sm rounded-pill px-3">
+                                เปิดเว็บไซต์กองทะเบียน <i data-lucide="external-link"></i>
+                            </a>
                         </div>
                     </div>
                 </section>
-                <section class="panel p-4">
-                    <div class="d-flex gap-3"><span class="icon-box"><i data-lucide="monitor"></i></span>
-                        <div class="flex-grow-1"><span class="tag tag-yellow">ระบบออนไลน์</span>
-                            <h2 class="h5 fw-bold mt-2">ระบบบริการการศึกษา REG</h2>
-                            <p class="text-secondary">
-                                เข้าสู่ระบบต้นทางเพื่อดำเนินการที่ต้องใช้บัญชีผู้ใช้หรือข้อมูลส่วนบุคคล</p><a
-                                href="https://reg.msu.ac.th/" target="_blank"
-                                class="btn btn-dark-soft btn-sm rounded-pill">เปิดระบบ REG <i
-                                    data-lucide="external-link"></i></a>
+
+                <section class="panel update-card p-4">
+                    <div class="d-flex flex-column flex-sm-row gap-3 align-items-start">
+                        <span class="icon-box"><i data-lucide="monitor"></i></span>
+                        <div class="flex-grow-1">
+                            <span class="tag tag-yellow">ระบบออนไลน์</span>
+                            <h2 class="h5 fw-bold mt-2 mb-2">ระบบบริการการศึกษา REG</h2>
+                            <p class="text-secondary mb-3">เข้าสู่ระบบต้นทางเพื่อดำเนินการที่ต้องใช้บัญชีผู้ใช้หรือข้อมูลส่วนบุคคล</p>
+                            <a href="https://reg.msu.ac.th/" target="_blank" rel="noopener" class="btn btn-dark-soft btn-sm rounded-pill px-3">
+                                เปิดระบบ REG <i data-lucide="external-link"></i>
+                            </a>
                         </div>
                     </div>
                 </section>
             </div>
+
             <aside class="col-lg-4">
-                <div class="panel p-4">
-                    <h2 class="h6 fw-bold">แนะนำให้ตรวจสอบเป็นประจำ</h2>
-                    <ul class="text-secondary small ps-3 mb-0">
-                        <li class="mb-2">กำหนดการลงทะเบียนและเพิ่ม-ถอน</li>
-                        <li class="mb-2">กำหนดการสอบและวันหยุด</li>
-                        <li class="mb-2">ประกาศเกี่ยวกับการสำเร็จการศึกษา</li>
-                        <li>ประกาศหรือแนวปฏิบัติฉบับล่าสุด</li>
-                    </ul>
+                <div class="side-sticky">
+                    <div class="panel p-4 mb-3">
+                        <div class="d-flex align-items-center gap-2 mb-3">
+                            <span class="icon-box"><i data-lucide="bell-ring"></i></span>
+                            <div>
+                                <h2 class="h6 fw-bold mb-0">แนะนำให้ตรวจสอบเป็นประจำ</h2>
+                                <span class="small-muted">รายการสำคัญที่ไม่ควรพลาด</span>
+                            </div>
+                        </div>
+                        <ul class="checklist-clean">
+                            <li><i data-lucide="check-circle-2"></i><span>กำหนดการลงทะเบียนและเพิ่ม-ถอน</span></li>
+                            <li><i data-lucide="check-circle-2"></i><span>กำหนดการสอบและวันหยุด</span></li>
+                            <li><i data-lucide="check-circle-2"></i><span>ประกาศเกี่ยวกับการสำเร็จการศึกษา</span></li>
+                            <li><i data-lucide="check-circle-2"></i><span>ประกาศหรือแนวปฏิบัติฉบับล่าสุด</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="panel p-4">
+                        <span class="eyebrow">NEED HELP?</span>
+                        <h3 class="h6 fw-bold mt-1 mb-2">ไม่แน่ใจว่าต้องเริ่มตรงไหน?</h3>
+                        <p class="small text-secondary mb-3">ลองใช้ตัวช่วยแนะนำบริการหรือดูคำถามที่พบบ่อยเพื่อค้นหาขั้นตอนที่ตรงกับเรื่องของคุณ</p>
+                        <div class="d-grid gap-2">
+                            <a href="wizard.html" class="btn btn-outline-dark btn-sm rounded-pill">ช่วยแนะนำบริการ <i data-lucide="sparkles"></i></a>
+                            <a href="faq.html" class="btn btn-outline-secondary btn-sm rounded-pill">คำถามที่พบบ่อย <i data-lucide="help-circle"></i></a>
+                        </div>
+                    </div>
                 </div>
             </aside>
         </div>
@@ -73,6 +114,7 @@
     <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
     <script src="assets/js/data.js"></script>
     <script src="assets/js/app.js"></script>
+    <script src="assets/js/calendar.js"></script>
 </body>
 
 </html>

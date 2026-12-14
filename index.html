@@ -12,70 +12,198 @@
 <body>
     <div id="siteHeader"></div>
     <main class="container py-4 py-lg-5">
-        <section class="hero mb-5"><span class="eyebrow">MAHASARAKHAM UNIVERSITY · REGISTRATION SERVICES</span>
-            <h1 class="mt-3 mb-3">เรื่องทะเบียน <span class="text-nowrap">เริ่มต้นที่นี่</span></h1>
+        <section class="hero hero-photo mb-5">
+            <span class="eyebrow">ยินดีต้อนรับสู่ · MAHASARAKHAM UNIVERSITY</span>
+            <h1 class="mt-2 mb-3">ศูนย์บริการ<span class="hero-accent">งานทะเบียน</span></h1>
             <p class="mb-4">ค้นหาข้อมูล ขั้นตอน เอกสาร และช่องทางบริการงานทะเบียนได้ในที่เดียว
                 ลดความสับสนก่อนเริ่มดำเนินการ</p>
-            <form id="homeSearch" class="search-wrap"><input id="homeQuery" class="form-control"
-                    placeholder="ค้นหาบริการ เช่น Transcript, ลงทะเบียน, คำร้อง..."><button class="btn btn-msu px-4"
-                    type="submit"><i data-lucide="search"></i> ค้นหาบริการ</button></form>
-            <div class="d-flex flex-wrap gap-2 mt-3 align-items-center"><span class="small-muted">คำค้นยอดนิยม</span><a
-                    class="tag tag-yellow" href="services.html?q=Transcript">Transcript</a><a class="tag tag-yellow"
-                    href="services.html?q=คำร้อง">คำร้อง</a><a class="tag tag-yellow"
-                    href="services.html?q=ลงทะเบียน">ลงทะเบียน</a><a class="tag tag-yellow"
-                    href="services.html?q=ปฏิทิน">ปฏิทิน</a></div>
-        </section>
-        <section class="mb-5">
-            <div class="d-flex justify-content-between align-items-end mb-3">
-                <div>
-                    <h2 class="section-title mb-1">คุณต้องการทำเรื่องอะไร?</h2>
-                    <p class="section-sub mb-0">เลือกหมวดบริการเพื่อเริ่มต้นค้นหาข้อมูล</p>
-                </div><a href="services.html" class="small fw-semibold">ดูบริการทั้งหมด →</a>
+            <form id="homeSearch" class="search-wrap">
+                <span class="hero-search-icon"><i data-lucide="search"></i></span>
+                <input id="homeQuery" class="form-control"
+                    placeholder="ค้นหาคู่มือหรือบริการที่ต้องการ เช่น Transcript, ลงทะเบียน, คำร้อง...">
+                <button class="btn btn-msu px-4" type="submit">
+                    <i data-lucide="search"></i> ค้นหา
+                </button>
+            </form>
+            <div class="d-flex flex-wrap gap-2 mt-3 align-items-center">
+                <span class="small-muted">คำค้นยอดนิยม</span>
+                <a class="tag tag-yellow" href="services.html?q=Transcript">Transcript</a>
+                <a class="tag tag-yellow" href="services.html?q=คำร้อง">คำร้อง</a>
+                <a class="tag tag-yellow" href="services.html?q=ลงทะเบียน">ลงทะเบียน</a>
+                <a class="tag tag-yellow" href="services.html?q=ปฏิทิน">ปฏิทิน</a>
             </div>
-            <div id="homeCategories" class="row g-3"></div>
         </section>
+
         <section class="mb-5">
-            <div class="d-flex justify-content-between align-items-end mb-3">
-                <div>
-                    <h2 class="section-title mb-1">บริการยอดนิยม</h2>
-                    <p class="section-sub mb-0">รายการบริการที่ผู้ใช้งานมักค้นหา</p>
-                </div><span class="tag tag-yellow">Popular services</span>
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                <h2 class="section-bar">บริการด่วน..ที่คุณต้องการ</h2>
             </div>
-            <div id="popularServices" class="row g-3"></div>
-        </section>
-        <section class="row g-3 mb-4">
-            <div class="col-lg-7">
-                <div class="panel p-4 h-100 d-flex flex-column justify-content-center"><span class="eyebrow">SMART
-                        SERVICE FINDER</span>
-                    <h2 class="h4 fw-bold mt-2">ไม่แน่ใจว่าต้องใช้บริการอะไร?</h2>
-                    <p class="text-secondary">ตอบคำถามสั้น ๆ แล้วให้ตัวช่วยแนะนำบริการที่เกี่ยวข้องกับความต้องการของคุณ
-                    </p>
-                    <div><a href="wizard.html" class="btn btn-dark-soft rounded-pill px-4">เริ่มต้นใช้งาน <i
-                                data-lucide="arrow-right"></i></a></div>
+            <div class="row g-3">
+                <div class="col-sm-6 col-xl-3">
+                    <a href="services.html" class="quick-tile">
+                        <span class="icon-box"><i data-lucide="book-open"></i></span>
+                        <div class="min-w-0 flex-grow-1">
+                            <strong class="d-block">คู่มือบริการทั้งหมด</strong>
+                            <small class="small-muted d-block text-truncate">ขั้นตอน เอกสาร และแบบฟอร์ม</small>
+                        </div>
+                        <i data-lucide="arrow-right" class="quick-tile-arrow"></i>
+                    </a>
+                </div>
+                <div class="col-sm-6 col-xl-3">
+                    <a href="wizard.html" class="quick-tile">
+                        <span class="icon-box"><i data-lucide="sparkles"></i></span>
+                        <div class="min-w-0 flex-grow-1">
+                            <strong class="d-block">ช่วยแนะนำบริการ</strong>
+                            <small class="small-muted d-block text-truncate">ตอบคำถามสั้น ๆ เพื่อค้นหา</small>
+                        </div>
+                        <i data-lucide="arrow-right" class="quick-tile-arrow"></i>
+                    </a>
+                </div>
+                <div class="col-sm-6 col-xl-3">
+                    <a href="updates.html" class="quick-tile">
+                        <span class="icon-box"><i data-lucide="calendar-days"></i></span>
+                        <div class="min-w-0 flex-grow-1">
+                            <strong class="d-block">ปฏิทินการศึกษา</strong>
+                            <small class="small-muted d-block text-truncate">กำหนดการและวันสำคัญ</small>
+                        </div>
+                        <i data-lucide="arrow-right" class="quick-tile-arrow"></i>
+                    </a>
+                </div>
+                <div class="col-sm-6 col-xl-3">
+                    <a href="faq.html" class="quick-tile">
+                        <span class="icon-box"><i data-lucide="help-circle"></i></span>
+                        <div class="min-w-0 flex-grow-1">
+                            <strong class="d-block">คำถามที่พบบ่อย</strong>
+                            <small class="small-muted d-block text-truncate">คำตอบเบื้องต้นเรื่องงานทะเบียน</small>
+                        </div>
+                        <i data-lucide="arrow-right" class="quick-tile-arrow"></i>
+                    </a>
                 </div>
             </div>
+        </section>
+
+        <section class="mb-5">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                <h2 class="section-bar">บริการยอดนิยม</h2>
+                <a href="services.html" class="section-link">ดูบริการทั้งหมด →</a>
+            </div>
+            <div id="popularServices" class="row g-3" data-layout="compact"></div>
+        </section>
+
+        <section class="row g-4 mb-5 align-items-stretch">
             <div class="col-lg-5">
-                <div class="panel p-4 h-100"><span class="eyebrow">OFFICIAL CHANNELS</span>
-                    <h2 class="h5 fw-bold mt-2">ระบบและเว็บไซต์ที่เกี่ยวข้อง</h2><a
-                        class="d-flex align-items-center justify-content-between border-bottom py-3"
-                        href="https://reg.msu.ac.th/" target="_blank"><span><strong class="d-block">ระบบบริการการศึกษา
-                                REG</strong><small class="text-secondary">ดำเนินการด้านทะเบียนออนไลน์</small></span><i
-                            data-lucide="external-link"></i></a><a
-                        class="d-flex align-items-center justify-content-between py-3" href="https://regpr.msu.ac.th/"
-                        target="_blank"><span><strong class="d-block">กองทะเบียนและประมวลผล</strong><small
-                                class="text-secondary">ข้อมูลและประกาศจากหน่วยงาน</small></span><i
-                            data-lucide="external-link"></i></a>
+                <div class="panel p-4 h-100 d-flex flex-column">
+                    <div class="d-flex justify-content-between align-items-center gap-2 mb-3">
+                        <h2 class="h5 fw-bold mb-0 d-flex align-items-center gap-2">
+                            <i data-lucide="calendar-days"></i> ปฏิทินการศึกษา
+                        </h2>
+                        <a href="updates.html" class="section-link">ดูทั้งหมด</a>
+                    </div>
+                    <div id="homeCalendar" class="flex-grow-1"></div>
+                </div>
+            </div>
+            <div class="col-lg-7">
+                <div class="panel p-4 h-100 d-flex flex-column">
+                    <div class="d-flex justify-content-between align-items-center gap-2 mb-3">
+                        <h2 class="h5 fw-bold mb-0 d-flex align-items-center gap-2">
+                            <i data-lucide="map-pin"></i> แผนที่สำนักงานทะเบียน
+                        </h2>
+                        <a href="https://maps.google.com/?q=กองทะเบียนและประมวลผล+มหาวิทยาลัยมหาสารคาม" target="_blank"
+                            rel="noopener" class="section-link">ดูเส้นทาง <i data-lucide="arrow-right"></i></a>
+                    </div>
+                    <div class="map-frame">
+                        <iframe title="แผนที่กองทะเบียนและประมวลผล มหาวิทยาลัยมหาสารคาม"
+                            src="https://maps.google.com/maps?q=กองทะเบียนและประมวลผล+มหาวิทยาลัยมหาสารคาม&amp;t=&amp;z=16&amp;ie=UTF8&amp;iwloc=&amp;output=embed"
+                            loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                    <div class="office-meta mt-auto">
+                        <div class="office-meta-row">
+                            <i data-lucide="map-pin"></i>
+                            <span>กองทะเบียนและประมวลผล มหาวิทยาลัยมหาสารคาม</span>
+                        </div>
+                        <div class="office-meta-row">
+                            <i data-lucide="clock"></i>
+                            <span>เวลาทำการ: จันทร์ – ศุกร์ (เวลาราชการ 08:30 – 16:30 น.)</span>
+                        </div>
+                        <div class="office-meta-row mb-3">
+                            <i data-lucide="globe"></i>
+                            <span>ช่องทางทางการ:
+                                <a href="https://regpr.msu.ac.th/" target="_blank" rel="noopener">regpr.msu.ac.th</a> ·
+                                <a href="https://reg.msu.ac.th/" target="_blank" rel="noopener">ระบบ REG</a>
+                            </span>
+                        </div>
+                        <a href="https://maps.google.com/?q=กองทะเบียนและประมวลผล+มหาวิทยาลัยมหาสารคาม" target="_blank"
+                            rel="noopener" class="btn btn-msu w-100 rounded-pill">
+                            <i data-lucide="navigation"></i> เปิดแผนที่ Google Maps
+                        </a>
+                    </div>
                 </div>
             </div>
         </section>
-        <div class="notice">หมายเหตุ: เว็บไซต์นี้เป็นต้นแบบเพื่อสาธิตแนวคิดการรวมข้อมูล ไม่ใช่ระบบ REG
-            และไม่สามารถยื่นคำร้องหรือตรวจสอบข้อมูลส่วนบุคคลได้</div>
+
+        <section class="mb-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                <h2 class="section-bar">ข่าวสารและประกาศ</h2>
+                <a href="updates.html" class="section-link">ดูทั้งหมด →</a>
+            </div>
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <article class="news-card">
+                        <img class="news-cover" src="assets/img/news-reg.jpg" alt="แจ้งกำหนดการลงทะเบียนเรียน">
+                        <div class="news-body">
+                            <div class="mb-2"><span class="tag tag-yellow">ประกาศสำคัญ</span></div>
+                            <h3 class="h6 fw-bold mb-2">แจ้งกำหนดการลงทะเบียนเรียน ภาคการศึกษาที่ 2/2569</h3>
+                            <p class="news-excerpt mb-3">ศึกษาขั้นตอนการลงทะเบียนเรียน เพิ่ม-ถอนรายวิชา
+                                และตรวจสอบข้อควรตรวจสอบก่อนลงทะเบียน</p>
+                            <a href="service-detail.html?id=enrollment" class="small fw-semibold mt-auto">
+                                อ่านรายละเอียด →
+                            </a>
+                        </div>
+                    </article>
+                </div>
+                <div class="col-md-4">
+                    <article class="news-card">
+                        <img class="news-cover" src="assets/img/news-guide.jpg" alt="คู่มือการใช้งานระบบทะเบียนออนไลน์">
+                        <div class="news-body">
+                            <div class="mb-2"><span class="tag">ประชาสัมพันธ์</span></div>
+                            <h3 class="h6 fw-bold mb-2">คู่มือการขอเอกสารและระบบทะเบียนออนไลน์สำหรับนิสิต</h3>
+                            <p class="news-excerpt mb-3">แนวทางการขอ Transcript หนังสือรับรอง
+                                และยื่นคำร้องด้านทะเบียนผ่านช่องทางที่กำหนด</p>
+                            <a href="service-detail.html?id=transcript" class="small fw-semibold mt-auto">
+                                อ่านรายละเอียด →
+                            </a>
+                        </div>
+                    </article>
+                </div>
+                <div class="col-md-4">
+                    <article class="news-card">
+                        <img class="news-cover" src="assets/img/news-office.jpg" alt="ช่องทางการติดต่อสำนักงานทะเบียน">
+                        <div class="news-body">
+                            <div class="mb-2"><span class="tag">ข้อมูลทั่วไป</span></div>
+                            <h3 class="h6 fw-bold mb-2">ช่องทางการติดต่อและติดตามประกาศจากสำนักงานทะเบียน</h3>
+                            <p class="news-excerpt mb-3">รวมทางเข้าถึงเว็บไซต์กองทะเบียนและประมวลผล
+                                และระบบบริการการศึกษา REG</p>
+                            <a href="updates.html" class="small fw-semibold mt-auto">
+                                อ่านรายละเอียด →
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <div class="notice notice-flex">
+            <i data-lucide="info"></i>
+            <div>หมายเหตุ: เว็บไซต์นี้เป็นต้นแบบเพื่อสาธิตแนวคิดการรวมข้อมูล ไม่ใช่ระบบ REG
+                และไม่สามารถยื่นคำร้องหรือตรวจสอบข้อมูลส่วนบุคคลได้</div>
+        </div>
     </main>
     <div id="siteFooter"></div>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
     <script src="assets/js/data.js"></script>
     <script src="assets/js/app.js"></script>
+    <script src="assets/js/calendar.js"></script>
 </body>
 
 </html>
