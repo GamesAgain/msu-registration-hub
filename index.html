@@ -12,18 +12,38 @@
 <body>
     <div id="siteHeader"></div>
     <main class="container py-4 py-lg-5">
-        <section class="hero mb-5"><span class="eyebrow">MAHASARAKHAM UNIVERSITY · REGISTRATION SERVICES</span>
-            <h1 class="mt-3 mb-3">เรื่องทะเบียน <span class="text-nowrap">เริ่มต้นที่นี่</span></h1>
-            <p class="mb-4">ค้นหาข้อมูล ขั้นตอน เอกสาร และช่องทางบริการงานทะเบียนได้ในที่เดียว
-                ลดความสับสนก่อนเริ่มดำเนินการ</p>
-            <form id="homeSearch" class="search-wrap"><input id="homeQuery" class="form-control"
-                    placeholder="ค้นหาบริการ เช่น Transcript, ลงทะเบียน, คำร้อง..."><button class="btn btn-msu px-4"
-                    type="submit"><i data-lucide="search"></i> ค้นหาบริการ</button></form>
-            <div class="d-flex flex-wrap gap-2 mt-3 align-items-center"><span class="small-muted">คำค้นยอดนิยม</span><a
-                    class="tag tag-yellow" href="services.html?q=Transcript">Transcript</a><a class="tag tag-yellow"
-                    href="services.html?q=คำร้อง">คำร้อง</a><a class="tag tag-yellow"
-                    href="services.html?q=ลงทะเบียน">ลงทะเบียน</a><a class="tag tag-yellow"
-                    href="services.html?q=ปฏิทิน">ปฏิทิน</a></div>
+        <section class="hero mb-5" aria-labelledby="heroTitle">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-7">
+                    <span class="eyebrow"><span class="hero-eyebrow-dot" aria-hidden="true"></span> MAHASARAKHAM UNIVERSITY · REGISTRATION SERVICES</span>
+                    <h1 id="heroTitle" class="mt-3 mb-3">เรื่องทะเบียน<br><span class="text-nowrap">เริ่มต้นได้ง่ายขึ้น</span></h1>
+                    <p class="mb-4">ค้นหาบริการ ทำความเข้าใจเงื่อนไข เตรียมเอกสาร และดูขั้นตอนก่อนติดต่อหน่วยงานได้ในที่เดียว</p>
+                    <form id="homeSearch" class="search-wrap" role="search">
+                        <input id="homeQuery" class="form-control" type="search" aria-label="ค้นหาบริการงานทะเบียน"
+                            placeholder="ค้นหาบริการ เช่น Transcript, ลาพัก, ลงทะเบียนเรียน">
+                        <button class="btn btn-msu px-4" type="submit"><i data-lucide="search" aria-hidden="true"></i> ค้นหาบริการ</button>
+                    </form>
+                    <div class="d-flex flex-wrap gap-2 mt-3 align-items-center">
+                        <span class="small-muted">คำค้นยอดนิยม</span>
+                        <a class="tag tag-yellow" href="services.html?q=Transcript">Transcript</a>
+                        <a class="tag tag-yellow" href="services.html?q=คำร้อง">คำร้อง</a>
+                        <a class="tag tag-yellow" href="services.html?q=ลงทะเบียน">ลงทะเบียน</a>
+                        <a class="tag tag-yellow" href="services.html?q=ปฏิทิน">ปฏิทิน</a>
+                    </div>
+                </div>
+                <div class="col-lg-5">
+                    <div class="hero-photo position-relative overflow-hidden rounded-4">
+                        <img class="img-fluid w-100" src="https://pbs.twimg.com/media/GNbRbh3b0AAu8uX.jpg"
+                            alt="อาคารกองทะเบียนและประมวลผล มหาวิทยาลัยมหาสารคาม" loading="eager">
+                        <span class="photo-tag">DIVISION OF REGISTRATION</span>
+                        <div class="photo-shade" aria-hidden="true"></div>
+                        <div class="photo-caption">
+                            <strong>กองทะเบียนและประมวลผล</strong>
+                            <span>Mahasarakham University</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </section>
         <section class="mb-5">
             <div class="d-flex justify-content-between align-items-end mb-3">

@@ -1,4 +1,26 @@
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&display=swap');
+@font-face {
+    font-family: "Mornamchi";
+    src: url("../fonts/Mornamchi-Light.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 300;
+    font-display: swap
+}
+
+@font-face {
+    font-family: "Mornamchi";
+    src: url("../fonts/Mornamchi-Regular.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap
+}
+
+@font-face {
+    font-family: "Mornamchi";
+    src: url("../fonts/Mornamchi-Bold.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap
+}
 
 :root {
     --msu-yellow: #f2c94c;
@@ -20,7 +42,7 @@
 }
 
 body {
-    font-family: 'IBM Plex Sans Thai', sans-serif;
+    font-family: "Mornamchi", system-ui, sans-serif;
     background: var(--canvas);
     color: var(--ink);
     font-size: 15px;
@@ -548,5 +570,173 @@ a:hover {
 
     .navbar-brand {
         margin-right: 0
+    }
+}
+
+/* Homepage hero layout */
+.hero {
+    padding: 18px;
+    background: linear-gradient(120deg, #fff7da 0%, #fffdf6 62%, #f5f6f7 100%);
+    border-color: #f0e3b9;
+    border-radius: 28px;
+    box-shadow: 0 14px 38px rgba(75, 62, 19, .045)
+}
+
+.hero:after {
+    content: none
+}
+
+.hero > .row {
+    margin: 0
+}
+
+.hero > .row > [class*="col-"] {
+    padding: 12px
+}
+
+.hero .hero-eyebrow-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-right: 5px;
+    border-radius: 50%;
+    background: var(--msu-gold);
+    vertical-align: middle
+}
+
+.hero h1 {
+    max-width: 620px;
+    font-size: clamp(30px, 4vw, 46px);
+    line-height: 1.2;
+    letter-spacing: -.025em
+}
+
+.hero h1 span {
+    color: #876600
+}
+
+.hero p {
+    max-width: 530px;
+    color: #586170
+}
+
+.hero .search-wrap {
+    max-width: 620px;
+    display: flex;
+    min-width: 0
+}
+
+.hero .search-wrap input {
+    min-width: 0;
+    background: transparent
+}
+
+.hero .search-wrap input:focus-visible {
+    outline: 2px solid rgba(169, 130, 8, .45);
+    outline-offset: 1px
+}
+
+.hero .search-wrap .btn,
+.hero .tag {
+    min-height: 40px
+}
+
+.hero .tag {
+    padding: 9px 11px;
+    text-decoration: none
+}
+
+.hero .tag:hover {
+    background: #fff0b6;
+    color: #5d4800
+}
+
+.hero-photo {
+    position: relative;
+    min-height: 350px;
+    height: 100%;
+    background: #e7e4dc
+}
+
+.hero-photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 42%
+}
+
+.hero-photo .photo-shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, rgba(24, 31, 39, .72), transparent 58%)
+}
+
+.hero-photo .photo-tag {
+    position: absolute;
+    top: 17px;
+    left: 17px;
+    padding: 7px 11px;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, .94);
+    color: #3c3c35;
+    font-size: 11px;
+    font-weight: 700
+}
+
+.hero-photo .photo-caption {
+    position: absolute;
+    right: 22px;
+    bottom: 18px;
+    left: 22px;
+    color: #fff
+}
+
+.hero-photo .photo-caption strong {
+    display: block;
+    font-size: 15px
+}
+
+.hero-photo .photo-caption span {
+    color: #e8ebef;
+    font-size: 12px
+}
+
+@media(max-width:991.98px) {
+    .hero > .row > [class*="col-"]:first-child > * {
+        max-width: 100%
+    }
+
+    .hero-photo {
+        min-height: 300px
+    }
+}
+
+@media(max-width:767px) {
+    .hero {
+        padding: 12px;
+        border-radius: 19px
+    }
+
+    .hero .search-wrap {
+        display: flex;
+        flex-direction: column
+    }
+
+    .hero .search-wrap .btn {
+        width: 100%;
+        margin-top: 2px
+    }
+
+    .hero-photo {
+        min-height: 205px;
+        height: 205px
+    }
+
+    .hero-photo .photo-caption {
+        right: 15px;
+        bottom: 13px;
+        left: 15px
     }
 }
