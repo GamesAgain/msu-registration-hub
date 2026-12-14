@@ -1,1 +1,160 @@
-<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin CMS | Registration Knowledge Hub</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><link href="assets/css/styles.css" rel="stylesheet"></head><body><div id="siteHeader"></div><main class="container-fluid container-xl py-4"><div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4"><div><div class="eyebrow">CONTENT MANAGEMENT</div><h1 class="h3 fw-bold mb-1">จัดการฐานความรู้</h1><p class="text-secondary small mb-0">จัดการข้อมูลบริการสำหรับเว็บไซต์สาธิต</p></div><div class="d-flex gap-2"><button id="exportData" class="btn btn-outline-secondary btn-sm"><i data-lucide="download"></i> Export JSON</button><button id="addService" class="btn btn-msu"><i data-lucide="plus"></i> เพิ่มบริการ</button></div></div><div class="row g-3 mb-4"><div class="col-6 col-lg-3"><div class="stat-card"><div class="small-muted">บริการทั้งหมด</div><div id="statAll" class="stat-value">0</div></div></div><div class="col-6 col-lg-3"><div class="stat-card"><div class="small-muted">เผยแพร่</div><div id="statPublished" class="stat-value text-success">0</div></div></div><div class="col-6 col-lg-3"><div class="stat-card"><div class="small-muted">ฉบับร่าง</div><div id="statDraft" class="stat-value">0</div></div></div><div class="col-6 col-lg-3"><div class="stat-card"><div class="small-muted">หมวดหมู่</div><div id="statCategories" class="stat-value">0</div></div></div></div><div class="row g-3"><div class="col-lg-3"><aside class="admin-sidebar"><div class="d-flex align-items-center gap-2 mb-4"><span class="brand-mark">MSU</span><div><strong class="d-block">Admin Console</strong><small class="text-white-50">Knowledge Hub</small></div></div><a class="active" href="#content"><i data-lucide="layout-dashboard"></i> ภาพรวมและเนื้อหา</a><a href="index.html"><i data-lucide="external-link"></i> ดูหน้าเว็บไซต์</a><a href="#data-note"><i data-lucide="database"></i> ข้อมูลจำลอง</a><hr class="border-secondary"><p class="small text-white-50">ต้นแบบนี้ไม่มีระบบยืนยันตัวตน การเปลี่ยนแปลงจัดเก็บใน LocalStorage ของเบราว์เซอร์</p><button id="resetData" class="btn btn-sm btn-outline-light w-100"><i data-lucide="rotate-ccw"></i> คืนค่าข้อมูลเริ่มต้น</button></aside></div><div class="col-lg-9"><section id="content" class="panel p-3 p-md-4"><div class="d-flex justify-content-between align-items-center mb-3"><div><h2 class="h5 fw-bold mb-1">รายการบริการ</h2><p class="small-muted mb-0">แก้ไขเนื้อหา เปลี่ยนสถานะ หรือเอารายการออกจากเว็บไซต์</p></div><span class="tag">CMS Prototype</span></div><div class="table-responsive"><table class="table table-hover align-middle"><thead><tr><th>ชื่อบริการ</th><th>หมวดหมู่</th><th>สถานะ</th><th>อัปเดต</th><th></th></tr></thead><tbody id="adminTable"></tbody></table></div></section><section id="data-note" class="notice mt-3">ข้อควรทราบ: ข้อมูลที่แก้ไขจะอยู่ใน LocalStorage ของเบราว์เซอร์เครื่องนี้เท่านั้น การเผยแพร่ในต้นแบบไม่ได้ส่งข้อมูลขึ้นเว็บไซต์จริง</section></div></div></main><div id="siteFooter"></div><div class="modal fade" id="serviceModal" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-lg modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h2 id="serviceModalTitle" class="modal-title h5 fw-bold">เพิ่มบริการใหม่</h2><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><form id="serviceForm"><div class="modal-body"><div class="row g-3"><div class="col-md-8"><label class="form-label">ชื่อบริการ *</label><input id="fTitle" class="form-control" required></div><div class="col-md-4"><label class="form-label">รหัสบริการ *</label><input id="fId" class="form-control" required></div><div class="col-md-6"><label class="form-label">หมวดหมู่</label><select id="fCategory" class="form-select"><option>เอกสาร</option><option>ลงทะเบียน</option><option>คำร้อง</option><option>ปฏิทิน</option><option>สำเร็จการศึกษา</option><option>การเงิน</option><option>นิสิตใหม่</option><option>ข้อมูลนิสิต</option><option>การเรียน</option><option>อื่น ๆ</option></select></div><div class="col-md-6"><label class="form-label">ชื่อไอคอน Lucide</label><input id="fIcon" class="form-control" value="file-text"></div><div class="col-12"><label class="form-label">คำอธิบาย</label><textarea id="fDescription" class="form-control" rows="2"></textarea></div><div class="col-md-6"><label class="form-label">กลุ่มผู้ใช้</label><input id="fAudience" class="form-control"></div><div class="col-md-6"><label class="form-label">ระยะเวลา</label><input id="fDuration" class="form-control"></div><div class="col-md-6"><label class="form-label">ขั้นตอน (หนึ่งรายการต่อบรรทัด)</label><textarea id="fSteps" class="form-control" rows="5"></textarea></div><div class="col-md-6"><label class="form-label">เอกสารที่ต้องเตรียม (หนึ่งรายการต่อบรรทัด)</label><textarea id="fDocuments" class="form-control" rows="5"></textarea></div><div class="col-md-6"><label class="form-label">แบบฟอร์มที่เกี่ยวข้อง (หนึ่งรายการต่อบรรทัด)</label><textarea id="fForms" class="form-control" rows="3"></textarea></div><div class="col-md-6"><label class="form-label">สถานะ</label><select id="fStatus" class="form-select"><option value="draft">ฉบับร่าง</option><option value="published">เผยแพร่</option></select></div></div></div><div class="modal-footer"><button type="button" class="btn btn-outline-secondary rounded-pill" data-bs-dismiss="modal">ยกเลิก</button><button type="submit" class="btn btn-msu rounded-pill">บันทึกข้อมูล</button></div></form></div></div></div><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script><script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script><script src="assets/js/data.js"></script><script src="assets/js/app.js"></script><script src="assets/js/admin.js"></script></body></html>
+<!doctype html>
+<html lang="th">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Admin CMS | Registration Knowledge Hub</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="assets/css/styles.css" rel="stylesheet">
+</head>
+
+<body>
+    <div id="siteHeader"></div>
+    <main class="container-fluid container-xl py-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+            <div>
+                <div class="eyebrow">CONTENT MANAGEMENT</div>
+                <h1 class="h3 fw-bold mb-1">จัดการฐานความรู้</h1>
+                <p class="text-secondary small mb-0">จัดการข้อมูลบริการสำหรับเว็บไซต์สาธิต</p>
+            </div>
+            <div class="d-flex gap-2"><button id="exportData" class="btn btn-outline-secondary btn-sm"><i
+                        data-lucide="download"></i> Export JSON</button><button id="addService" class="btn btn-msu"><i
+                        data-lucide="plus"></i> เพิ่มบริการ</button></div>
+        </div>
+        <div class="row g-3 mb-4">
+            <div class="col-6 col-lg-3">
+                <div class="stat-card">
+                    <div class="small-muted">บริการทั้งหมด</div>
+                    <div id="statAll" class="stat-value">0</div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="stat-card">
+                    <div class="small-muted">เผยแพร่</div>
+                    <div id="statPublished" class="stat-value text-success">0</div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="stat-card">
+                    <div class="small-muted">ฉบับร่าง</div>
+                    <div id="statDraft" class="stat-value">0</div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="stat-card">
+                    <div class="small-muted">หมวดหมู่</div>
+                    <div id="statCategories" class="stat-value">0</div>
+                </div>
+            </div>
+        </div>
+        <div class="row g-3">
+            <div class="col-lg-3">
+                <aside class="admin-sidebar">
+                    <div class="d-flex align-items-center gap-2 mb-4"><span class="brand-mark">MSU</span>
+                        <div><strong class="d-block">Admin Console</strong><small class="text-white-50">Knowledge
+                                Hub</small></div>
+                    </div><a class="active" href="#content"><i data-lucide="layout-dashboard"></i>
+                        ภาพรวมและเนื้อหา</a><a href="index.html"><i data-lucide="external-link"></i>
+                        ดูหน้าเว็บไซต์</a><a href="#data-note"><i data-lucide="database"></i> ข้อมูลจำลอง</a>
+                    <hr class="border-secondary">
+                    <p class="small text-white-50">ต้นแบบนี้ไม่มีระบบยืนยันตัวตน การเปลี่ยนแปลงจัดเก็บใน LocalStorage
+                        ของเบราว์เซอร์</p><button id="resetData" class="btn btn-sm btn-outline-light w-100"><i
+                            data-lucide="rotate-ccw"></i> คืนค่าข้อมูลเริ่มต้น</button>
+                </aside>
+            </div>
+            <div class="col-lg-9">
+                <section id="content" class="panel p-3 p-md-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div>
+                            <h2 class="h5 fw-bold mb-1">รายการบริการ</h2>
+                            <p class="small-muted mb-0">แก้ไขเนื้อหา เปลี่ยนสถานะ หรือเอารายการออกจากเว็บไซต์</p>
+                        </div><span class="tag">CMS Prototype</span>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead>
+                                <tr>
+                                    <th>ชื่อบริการ</th>
+                                    <th>หมวดหมู่</th>
+                                    <th>สถานะ</th>
+                                    <th>อัปเดต</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminTable"></tbody>
+                        </table>
+                    </div>
+                </section>
+                <section id="data-note" class="notice mt-3">ข้อควรทราบ: ข้อมูลที่แก้ไขจะอยู่ใน LocalStorage
+                    ของเบราว์เซอร์เครื่องนี้เท่านั้น การเผยแพร่ในต้นแบบไม่ได้ส่งข้อมูลขึ้นเว็บไซต์จริง</section>
+            </div>
+        </div>
+    </main>
+    <div id="siteFooter"></div>
+    <div class="modal fade" id="serviceModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="serviceModalTitle" class="modal-title h5 fw-bold">เพิ่มบริการใหม่</h2><button type="button"
+                        class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <form id="serviceForm">
+                    <div class="modal-body">
+                        <div class="row g-3">
+                            <div class="col-md-8"><label class="form-label">ชื่อบริการ *</label><input id="fTitle"
+                                    class="form-control" required></div>
+                            <div class="col-md-4"><label class="form-label">รหัสบริการ *</label><input id="fId"
+                                    class="form-control" required></div>
+                            <div class="col-md-6"><label class="form-label">หมวดหมู่</label><select id="fCategory"
+                                    class="form-select">
+                                    <option>เอกสาร</option>
+                                    <option>ลงทะเบียน</option>
+                                    <option>คำร้อง</option>
+                                    <option>ปฏิทิน</option>
+                                    <option>สำเร็จการศึกษา</option>
+                                    <option>การเงิน</option>
+                                    <option>นิสิตใหม่</option>
+                                    <option>ข้อมูลนิสิต</option>
+                                    <option>การเรียน</option>
+                                    <option>อื่น ๆ</option>
+                                </select></div>
+                            <div class="col-md-6"><label class="form-label">ชื่อไอคอน Lucide</label><input id="fIcon"
+                                    class="form-control" value="file-text"></div>
+                            <div class="col-12"><label class="form-label">คำอธิบาย</label><textarea id="fDescription"
+                                    class="form-control" rows="2"></textarea></div>
+                            <div class="col-md-6"><label class="form-label">กลุ่มผู้ใช้</label><input id="fAudience"
+                                    class="form-control"></div>
+                            <div class="col-md-6"><label class="form-label">ระยะเวลา</label><input id="fDuration"
+                                    class="form-control"></div>
+                            <div class="col-md-6"><label class="form-label">ขั้นตอน
+                                    (หนึ่งรายการต่อบรรทัด)</label><textarea id="fSteps" class="form-control"
+                                    rows="5"></textarea></div>
+                            <div class="col-md-6"><label class="form-label">เอกสารที่ต้องเตรียม
+                                    (หนึ่งรายการต่อบรรทัด)</label><textarea id="fDocuments" class="form-control"
+                                    rows="5"></textarea></div>
+                            <div class="col-md-6"><label class="form-label">แบบฟอร์มที่เกี่ยวข้อง
+                                    (หนึ่งรายการต่อบรรทัด)</label><textarea id="fForms" class="form-control"
+                                    rows="3"></textarea></div>
+                            <div class="col-md-6"><label class="form-label">สถานะ</label><select id="fStatus"
+                                    class="form-select">
+                                    <option value="draft">ฉบับร่าง</option>
+                                    <option value="published">เผยแพร่</option>
+                                </select></div>
+                        </div>
+                    </div>
+                    <div class="modal-footer"><button type="button" class="btn btn-outline-secondary rounded-pill"
+                            data-bs-dismiss="modal">ยกเลิก</button><button type="submit"
+                            class="btn btn-msu rounded-pill">บันทึกข้อมูล</button></div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/admin.js"></script>
+</body>
+
+</html>
