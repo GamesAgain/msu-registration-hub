@@ -75,7 +75,10 @@ a:hover {
 }
 
 .brand-copy {
-    min-width: 0
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1px
 }
 
 .header-accent {
@@ -83,7 +86,7 @@ a:hover {
     right: 0;
     bottom: 0;
     left: 0;
-    height: 5px;
+    height: 3px;
     background: var(--msu-yellow);
     pointer-events: none
 }
@@ -101,34 +104,40 @@ a:hover {
 }
 
 .brand-name {
-    font-weight: 700;
-    line-height: 1.2;
+    font-weight: 400;
+    line-height: 1.05;
     color: var(--ink)
+}
+
+.navbar-brand {
+    cursor: default
 }
 
 .brand-sub {
     font-size: 11px;
+    line-height: 1.2;
+    font-weight: 400;
     color: var(--muted)
 }
 
 .nav-link {
     font-weight: 500;
-    color: #555 !important;
+    color: #34383f !important;
     padding: .65rem .8rem !important;
     border-radius: 10px
 }
 
 .nav-link.active,
 .nav-link:hover {
-    background: var(--soft-yellow);
-    color: #594500 !important
+    background: #fff5d6;
+    color: #25272b !important
 }
 
 .btn-msu {
     background: var(--msu-yellow);
     border-color: var(--msu-yellow);
     color: #302600;
-    font-weight: 600
+    font-weight: 700
 }
 
 .btn-msu:hover {
@@ -200,12 +209,17 @@ a:hover {
 .search-wrap {
     background: #fff;
     border: 1px solid #e7e2d2;
-    border-radius: 15px;
+    border-radius: 999px;
     padding: 7px;
     display: flex;
     gap: 8px;
     box-shadow: 0 8px 24px rgba(91, 72, 0, .07);
     max-width: 760px
+}
+
+.search-wrap:focus-within {
+    outline: 2px solid rgba(253, 196, 0, .75);
+    outline-offset: 2px
 }
 
 .search-wrap input {
@@ -219,8 +233,8 @@ a:hover {
 }
 
 .section-title {
-    font-weight: 700;
-    font-size: 22px
+    font-weight: 600;
+    font-size: 21px
 }
 
 .section-sub {
@@ -268,8 +282,8 @@ a:hover {
 }
 
 .service-card h3 {
-    font-size: 17px;
-    font-weight: 700;
+    font-size: 16px;
+    font-weight: 600;
     margin: 15px 0 7px
 }
 
@@ -331,8 +345,8 @@ a:hover {
 }
 
 .page-heading h1 {
-    font-size: 29px;
-    font-weight: 700
+    font-size: 27px;
+    font-weight: 600
 }
 
 .breadcrumb {
@@ -636,13 +650,13 @@ a:hover {
 
 .hero h1 {
     max-width: 620px;
-    font-size: clamp(30px, 4vw, 46px);
+    font-size: clamp(29px, 3.7vw, 42px);
     line-height: 1.2;
     letter-spacing: -.025em
 }
 
 .hero h1 span {
-    color: #876600
+    color: #D69800
 }
 
 .hero p {
@@ -671,8 +685,7 @@ a:hover {
 }
 
 .hero .search-field:focus-within {
-    outline: 2px solid rgba(169, 130, 8, .45);
-    outline-offset: 1px
+    outline: 0
 }
 
 .hero .search-wrap input {
@@ -697,14 +710,27 @@ a:hover {
     min-height: 40px
 }
 
+.hero .search-wrap .btn {
+    border-radius: 999px
+}
+
 .hero .tag {
-    padding: 9px 11px;
+    min-height: 36px;
+    padding: 6px 14px;
+    border: 1px solid #ead995;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .82);
+    color: #3f4652;
+    font-size: 13px;
+    font-weight: 500;
     text-decoration: none
 }
 
-.hero .tag:hover {
-    background: #fff0b6;
-    color: #5d4800
+.hero .tag:hover,
+.hero .tag:focus-visible {
+    background: #ffcf52;
+    border-color: #edc13a;
+    color: #3c320e
 }
 
 @media(max-width:767px) {
