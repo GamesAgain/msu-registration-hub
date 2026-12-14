@@ -732,7 +732,12 @@ a:hover {
 }
 
 .hero .search-wrap .btn {
-    border-radius: 999px
+    border-radius: 999px;
+    font-weight: 500
+}
+
+.category-tile .fw-semibold {
+    font-weight: 500 !important
 }
 
 .hero .tag {
