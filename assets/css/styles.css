@@ -68,8 +68,8 @@ a:hover {
 
 .brand-logo {
     display: block;
-    width: 104px;
-    height: 40px;
+    width: 112px;
+    height: 44px;
     padding: 0;
     object-fit: contain
 }
@@ -88,7 +88,8 @@ a:hover {
     left: 0;
     height: 3px;
     background: var(--msu-yellow);
-    pointer-events: none
+    pointer-events: none;
+    box-shadow: 0 2px 4px rgba(105, 79, 0, .12)
 }
 
 .brand-mark {
@@ -121,15 +122,35 @@ a:hover {
 }
 
 .nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
     font-weight: 500;
     color: #34383f !important;
     padding: .65rem .8rem !important;
     border-radius: 10px
 }
 
+.navbar-nav {
+    gap: .35rem
+}
+
+.nav-link svg {
+    width: 16px;
+    height: 16px;
+    flex: 0 0 auto
+}
+
+.nav-link.active {
+    background: #FFC010;
+    color: #292300 !important;
+    border-radius: 999px;
+    box-shadow: 0 4px 10px rgba(198, 145, 0, .2)
+}
+
 .nav-link.active,
 .nav-link:hover {
-    background: #fff5d6;
+    background: #FFC010;
     color: #25272b !important
 }
 
@@ -749,8 +770,8 @@ a:hover {
     }
 
     .brand-logo {
-        width: 76px;
-        height: 30px
+        width: 82px;
+        height: 33px
     }
 
     .navbar-brand > span:last-child {
