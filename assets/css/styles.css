@@ -603,11 +603,21 @@ a:hover {
 
 /* Homepage hero layout */
 .hero {
-    padding: 18px;
-    background: linear-gradient(120deg, #fff8e3 0%, #fffdf7 62%, #f7f8fa 100%);
+    min-height: 430px;
+    padding: clamp(28px, 5vw, 64px);
+    background-image: linear-gradient(90deg, rgba(255, 255, 255, .98) 0%, rgba(255, 255, 255, .94) 31%, rgba(255, 255, 255, .72) 43%, rgba(255, 255, 255, .18) 61%, rgba(255, 255, 255, 0) 76%), url('../img/reghub-hero.webp');
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
     border-color: #f0e4bd;
     border-radius: 28px;
     box-shadow: 0 14px 38px rgba(75, 62, 19, .045)
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 720px
 }
 
 .hero:after {
@@ -698,6 +708,13 @@ a:hover {
 }
 
 @media(max-width:767px) {
+    .hero {
+        min-height: 0;
+        padding: 24px 18px;
+        background-position: 64% center;
+        background-image: linear-gradient(90deg, rgba(255, 255, 255, .97), rgba(255, 255, 255, .86)), url('../img/reghub-hero.webp')
+    }
+
     .navbar-brand {
         min-width: 0;
         max-width: calc(100% - 56px);
