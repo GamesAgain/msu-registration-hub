@@ -61,8 +61,31 @@ a:hover {
 
 .navbar {
     background: #fff;
-    border-bottom: 1px solid var(--line);
+    border-bottom: 0;
+    padding-bottom: calc(var(--bs-navbar-padding-y, .5rem) + 5px);
     box-shadow: 0 2px 10px rgba(0, 0, 0, .025)
+}
+
+.brand-logo {
+    display: block;
+    width: 104px;
+    height: 40px;
+    padding: 0;
+    object-fit: contain
+}
+
+.brand-copy {
+    min-width: 0
+}
+
+.header-accent {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 5px;
+    background: var(--msu-yellow);
+    pointer-events: none
 }
 
 .brand-mark {
@@ -123,6 +146,11 @@ a:hover {
 .btn-dark-soft:hover {
     background: #111;
     color: #fff
+}
+
+.home-main {
+    max-width: 1440px;
+    margin-inline: auto
 }
 
 .hero {
@@ -618,15 +646,40 @@ a:hover {
     min-width: 0
 }
 
+.hero .search-field {
+    min-width: 0;
+    gap: 10px;
+    padding-inline: 10px;
+    border-radius: 10px;
+    color: #806400
+}
+
+.hero .search-field svg {
+    width: 20px;
+    height: 20px;
+    flex: 0 0 auto
+}
+
+.hero .search-field:focus-within {
+    outline: 2px solid rgba(169, 130, 8, .45);
+    outline-offset: 1px
+}
+
 .hero .search-wrap input {
     flex: 1 1 0;
     min-width: 0;
+    height: auto;
+    padding-block: 12px;
+    line-height: 1.75;
     background: transparent
 }
 
+.hero .search-wrap input::placeholder {
+    font-size: .9em
+}
+
 .hero .search-wrap input:focus-visible {
-    outline: 2px solid rgba(169, 130, 8, .45);
-    outline-offset: 1px
+    outline: 0
 }
 
 .hero .search-wrap .btn,
@@ -650,6 +703,11 @@ a:hover {
         max-width: calc(100% - 56px);
         margin-right: 0;
         overflow: hidden
+    }
+
+    .brand-logo {
+        width: 76px;
+        height: 30px
     }
 
     .navbar-brand > span:last-child {

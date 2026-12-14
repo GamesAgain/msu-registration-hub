@@ -12,7 +12,7 @@
 
 <body>
     <div id="siteHeader"></div>
-    <main class="container py-4 py-lg-5">
+    <main class="container-fluid home-main px-3 px-md-4 px-xl-5 py-4 py-lg-5">
         <section class="hero mb-5" aria-labelledby="heroTitle">
             <div class="row align-items-center g-4">
                 <div class="col-12 col-lg-7">
@@ -20,8 +20,11 @@
                     <h1 id="heroTitle" class="mt-3 mb-3">เรื่องทะเบียน<br><span>เริ่มต้นได้ง่ายขึ้น</span></h1>
                     <p class="mb-4">ค้นหาคู่มือ ขั้นตอน และช่องทางบริการด้านทะเบียนได้จากจุดเดียว</p>
                     <form id="homeSearch" class="search-wrap d-flex flex-column flex-md-row gap-2" role="search">
-                        <input id="homeQuery" class="form-control flex-fill" type="search" aria-label="ค้นหาคู่มือและบริการด้านทะเบียน"
-                            placeholder="ค้นหาคู่มือหรือบริการ เช่น Transcript, คำร้อง, ลงทะเบียน">
+                        <div class="search-field d-flex align-items-center flex-grow-1">
+                            <i data-lucide="search" aria-hidden="true"></i>
+                            <input id="homeQuery" class="form-control flex-fill" type="search" aria-label="ค้นหาคู่มือและบริการด้านทะเบียน"
+                                placeholder="ค้นหาบริการหรือขั้นตอน เช่น Transcript, คำร้อง">
+                        </div>
                         <button class="btn btn-msu px-4 flex-shrink-0" type="submit"><i data-lucide="search" aria-hidden="true"></i> ค้นหาบริการ</button>
                     </form>
                     <div class="d-flex flex-wrap gap-2 mt-3 align-items-center">

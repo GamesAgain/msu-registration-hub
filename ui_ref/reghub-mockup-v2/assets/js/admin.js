@@ -1,0 +1,19 @@
+(function(){
+ const KEY='reghub_v2_demo_services';const seed=window.REGHUB_DATA.services;const $=s=>document.querySelector(s);
+ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ let rows=load();let editing=null;
+ function load(){try{const x=JSON.parse(localStorage.getItem(KEY));return Array.isArray(x)?x.map(s=>({...s,status:s.status||'published'})):seed.map(s=>({...s}))}catch{return seed.map(s=>({...s}))}}
+ function save(){localStorage.setItem(KEY,JSON.stringify(rows));render()}
+ function render(){
+  $('#adminTotal').textContent=rows.length;$('#adminPublished').textContent=rows.filter(x=>x.status==='published').length;$('#adminReview').textContent=rows.filter(x=>x.status==='draft').length;
+  $('#adminRows').innerHTML=rows.map(s=>`<tr><td><div class="fw-semibold">${esc(s.title)}</div><div class="small text-secondary">${esc(s.id)}</div></td><td>${esc(s.category)}</td><td><span class="badge ${s.status==='published'?'text-bg-success':s.status==='archived'?'text-bg-secondary':'text-bg-warning'}">${s.status==='published'?'Published (Demo)':s.status==='archived'?'Archived':'Draft'}</span></td><td><button class="btn btn-sm btn-outline-secondary me-1" data-edit="${esc(s.id)}">แก้ไข</button><button class="btn btn-sm btn-outline-danger" data-delete="${esc(s.id)}">ลบ</button></td></tr>`).join('');
+ }
+ function clearForm(){editing=null;$('#serviceForm').reset();$('#editId').value='';$('#editorTitle').textContent='เพิ่มรายการข้อมูล';$('#keywords').value='';$('#sources').value='';}
+ function openForm(s){clearForm();if(s){editing=s.id;$('#editId').value=s.id;$('#editorTitle').textContent='แก้ไขรายการข้อมูล';$('#title').value=s.title;$('#category').value=s.category;$('#description').value=s.description;$('#keywords').value=s.keywords.join(', ');$('#audience').value=s.audience.join(', ');$('#sourceLabel').value=s.sources[0]?.label||'';$('#sourceUrl').value=s.sources[0]?.url||'';$('#status').value=s.status||'needs-review';}bootstrap.Modal.getOrCreateInstance($('#editorModal')).show()}
+ $('#addService').addEventListener('click',()=>openForm(null));
+ $('#adminRows').addEventListener('click',e=>{const edit=e.target.closest('[data-edit]'),del=e.target.closest('[data-delete]');if(edit)openForm(rows.find(x=>x.id===edit.dataset.edit));if(del&&confirm('ต้องการลบรายการตัวอย่างนี้จาก LocalStorage หรือไม่?')){rows=rows.filter(x=>x.id!==del.dataset.delete);save()}});
+ $('#serviceForm').addEventListener('submit',e=>{e.preventDefault();const title=$('#title').value.trim(),category=$('#category').value,description=$('#description').value.trim(),id=editing||('demo-'+Date.now());const item={id,title,category,description,keywords:$('#keywords').value.split(',').map(x=>x.trim()).filter(Boolean),audience:$('#audience').value.split(',').map(x=>x.trim()).filter(Boolean),icon:'file-earmark-text',channel:'แหล่งข้อมูลที่เกี่ยวข้อง',summary:description,steps:['ตรวจสอบรายละเอียดจากแหล่งข้อมูลทางการ','ดำเนินการตามช่องทางที่หน่วยงานกำหนด'],sources:$('#sourceUrl').value.trim()?[{label:$('#sourceLabel').value.trim()||'แหล่งข้อมูล',url:$('#sourceUrl').value.trim()}]:[],note:'รายการที่สร้างจาก Admin Preview ต้องตรวจสอบก่อนใช้งานจริง',status:$('#status').value};if(editing){rows=rows.map(x=>x.id===editing?{...x,...item}:x)}else rows.unshift(item);save();bootstrap.Modal.getInstance($('#editorModal')).hide();clearForm()});
+ $('#resetDemo').addEventListener('click',()=>{if(confirm('คืนค่าข้อมูลตัวอย่างเริ่มต้นหรือไม่? การแก้ไขใน Browser นี้จะถูกล้าง')){localStorage.removeItem(KEY);rows=load();render()}});
+ $('#exportDemo').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(rows,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='reghub-demo-data.json';a.click();URL.revokeObjectURL(a.href)});
+ render();
+})();
