@@ -804,3 +804,23 @@ a:hover {
     }
 
 }
+
+.background-wizard {
+    
+}
+
+.wizard-image-wrapper {
+  height: 200px; /* ขนาดกำลังดีบนหน้าจอมือถือ ไม่กินพื้นที่จนเกินไป */
+}
+
+@media (min-width: 768px) {
+  .wizard-image-wrapper {
+    height: 320px;
+  }
+}
+
+@media (min-width: 992px) {
+  .wizard-image-wrapper {
+    height: 520px; /* กลับมาสูงเต็มสัดส่วนบนหน้าจอ Desktop */
+  }
+}
