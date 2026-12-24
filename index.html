@@ -44,7 +44,7 @@
             </div>
             <div id="homeCategories" class="row g-3"></div>
         </section>
-        <section class="mb-5">
+        <section class="popular-box mb-5">
             <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
                 <div>
                     <h2 class="section-title mb-1">บริการยอดนิยม</h2>
@@ -53,29 +53,65 @@
             </div>
             <div id="popularServices" class="row g-3"></div>
         </section>
-        <section class="row g-3 mb-4">
-            <div class="col-lg-7">
-                <div class="panel p-4 h-100 d-flex flex-column justify-content-center"><span class="eyebrow"><i
-                        data-lucide="compass" width="16" height="16" class="me-1" aria-hidden="true"></i>SMART SERVICE FINDER</span>
-                    <h2 class="h4 fw-bold mt-2">ไม่แน่ใจว่าต้องใช้บริการอะไร?</h2>
-                    <p class="text-secondary">ตอบคำถามสั้น ๆ แล้วให้ตัวช่วยแนะนำบริการที่เกี่ยวข้องกับความต้องการของคุณ
-                    </p>
-                    <div><a href="wizard.html" class="btn btn-dark-soft rounded-pill px-4">เริ่มต้นใช้งาน <i
-                                data-lucide="arrow-right"></i></a></div>
+        <section class="row g-3 mb-4 align-items-stretch">
+            <div class="col-lg-5">
+                <div class="finder-card h-100 d-flex flex-column justify-content-center">
+                    <div>
+                        <span class="finder-eyebrow">SMART SERVICE FINDER</span>
+                        <h2 class="finder-title mt-2 mb-2">ไม่แน่ใจว่าต้องใช้บริการอะไร?</h2>
+                        <p class="finder-desc mb-4">ตอบคำถามสั้น ๆ แล้วให้ตัวช่วยแนะนำบริการที่เกี่ยวข้องกับความต้องการของคุณ</p>
+                        <a href="wizard.html" class="btn-finder">
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z" />
+                            </svg>
+                            เริ่มต้นใช้งาน
+                        </a>
+                    </div>
                 </div>
             </div>
-            <div class="col-lg-5">
-                <div class="panel p-4 h-100"><span class="eyebrow"><i data-lucide="building-2" width="16"
-                        height="16" class="me-1" aria-hidden="true"></i>OFFICIAL CHANNELS</span>
-                    <h2 class="h5 fw-bold mt-2">ระบบและเว็บไซต์ที่เกี่ยวข้อง</h2><a
-                        class="d-flex align-items-center justify-content-between border-bottom py-3"
-                        href="https://reg.msu.ac.th/" target="_blank" rel="noopener noreferrer"><span><strong class="d-block">ระบบบริการการศึกษา
-                                REG</strong><small class="text-secondary">ดำเนินการด้านทะเบียนออนไลน์</small></span><i
-                            data-lucide="external-link"></i></a><a
-                        class="d-flex align-items-center justify-content-between py-3" href="https://regpr.msu.ac.th/"
-                        target="_blank" rel="noopener noreferrer"><span><strong class="d-block">กองทะเบียนและประมวลผล</strong><small
-                                class="text-secondary">ข้อมูลและประกาศจากหน่วยงาน</small></span><i
-                            data-lucide="external-link"></i></a>
+            <div class="col-lg-7">
+                <div class="panel p-4 h-100 d-flex flex-column">
+                    <div class="d-flex justify-content-between align-items-center gap-2 mb-3">
+                        <div>
+                            <span class="eyebrow">LOCATION</span>
+                            <h2 class="h5 fw-bold mt-1 mb-0 d-flex align-items-center gap-2">
+                                <i data-lucide="map-pin"></i>
+                                แผนที่สำนักงานทะเบียน
+                            </h2>
+                        </div>
+                        <a href="https://maps.google.com/?q=กองทะเบียนและประมวลผล+มหาวิทยาลัยมหาสารคาม"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="section-link">
+                            ดูเส้นทาง
+                            <i data-lucide="arrow-up-right"></i>
+                        </a>
+                    </div>
+                    <div class="map-frame">
+                        <iframe
+                            title="แผนที่กองทะเบียนและประมวลผล มหาวิทยาลัยมหาสารคาม"
+                            src="https://maps.google.com/maps?q=กองทะเบียนและประมวลผล+มหาวิทยาลัยมหาสารคาม&amp;t=&amp;z=16&amp;ie=UTF8&amp;iwloc=&amp;output=embed"
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                    <div class="office-meta mt-3">
+                        <div class="office-meta-row">
+                            <i data-lucide="map-pin"></i>
+                            <span>กองทะเบียนและประมวลผล มหาวิทยาลัยมหาสารคาม</span>
+                        </div>
+                        <div class="office-meta-row">
+                            <i data-lucide="clock"></i>
+                            <span>เวลาทำการ: จันทร์ – ศุกร์ 08:30 – 16:30 น.</span>
+                        </div>
+                        <a href="https://maps.google.com/?q=กองทะเบียนและประมวลผล+มหาวิทยาลัยมหาสารคาม"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="btn btn-msu w-100 rounded-pill mt-2">
+                            <i data-lucide="navigation"></i>
+                            เปิดแผนที่ Google Maps
+                        </a>
+                    </div>
                 </div>
             </div>
         </section>

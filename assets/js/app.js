@@ -20,4 +20,29 @@
     function renderFAQ() { const root = $('#faqList'); if (root) root.innerHTML = window.HUB_FAQ.map((f, i) => `<div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button ${i ? 'collapsed' : ''}" type="button" data-bs-toggle="collapse" data-bs-target="#faq${i}">${esc(f.q)}</button></h2><div id="faq${i}" class="accordion-collapse collapse ${i === 0 ? 'show' : ''}" data-bs-parent="#faqList"><div class="accordion-body text-secondary">${esc(f.a)}</div></div></div>`).join('') }
     function toast(msg) { let t = $('#hubToast'); if (!t) { document.body.insertAdjacentHTML('beforeend', `<div class="toast-container position-fixed bottom-0 end-0 p-3"><div id="hubToast" class="toast"><div class="toast-body">${esc(msg)}</div></div></div>`); t = $('#hubToast') } t.querySelector('.toast-body').textContent = msg; bootstrap.Toast.getOrCreateInstance(t, { delay: 2600 }).show() }
     document.addEventListener('DOMContentLoaded', () => { mountShell(); renderHome(); renderServices(); renderDetail(); renderFAQ() }); window.HubToast = toast;
+// ตรึงแถบเมนูด้านบน
+(function () {
+    const header = document.getElementById("siteHeader");
+    if (!header) return;
+
+    Object.assign(header.style, {
+        position: "fixed",
+        top: "0",
+        left: "0",
+        right: "0",
+        zIndex: "1030",
+        background: "#fff"
+    });
+
+    // เว้นที่ด้านบนเท่าความสูงเมนู เนื้อหาจะได้ไม่ถูกบัง
+    const updatePadding = () => {
+        document.body.style.paddingTop = header.offsetHeight + "px";
+    };
+
+    updatePadding();
+    if (window.ResizeObserver) {
+        new ResizeObserver(updatePadding).observe(header);
+    } else {
+        window.addEventListener("resize", updatePadding);
+    }
 })();

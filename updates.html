@@ -7,57 +7,185 @@
     <title>ข่าวและกำหนดการ | Registration Knowledge Hub</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="assets/css/styles.css" rel="stylesheet">
+    <style>
+        /* การ์ดประกาศและระบบ REG */
+        .news-card {
+            height: 100%;
+        }
+        /* จัดความสูงการ์ดให้เท่ากัน */
+        .news-card .card-content {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            height: 100%;
+        }
+        /* เว้นระยะระหว่างการ์ด */
+        .news-row {
+            row-gap: 16px;
+        }
+
+        /* ปฏิทิน */
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            gap: 6px;
+            text-align: center;
+        }
+        .calendar-weekday {
+            font-size: .85rem;
+            font-weight: 700;
+            color: #6c757d;
+            padding: 4px 0;
+        }
+        .calendar-day {
+            min-height: 52px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #ececec;
+            border-radius: 12px;
+        }
+        .calendar-day.is-today {
+            background: #ffc600;
+            border-color: #ffc600;
+            font-weight: 700;
+        }
+        .calendar-day.has-event::after {
+            content: "";
+            width: 6px;
+            height: 6px;
+            margin-top: 3px;
+            border-radius: 50%;
+            background: #212529;
+        }
+
+        /* กำหนดการด้านขวา: ยืดให้ยาวสุดเท่าคอลัมน์ซ้าย */
+        .schedule-panel {
+            display: flex;
+            flex-direction: column;
+        }
+        .schedule-panel .schedule-side {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-evenly; /* กระจายรายการให้เต็มความสูง */
+            gap: 16px;
+        }
+        .schedule-panel .schedule-side-item {
+            display: flex;
+            gap: 12px;
+        }
+        .schedule-panel .schedule-dot {
+            flex: 0 0 10px;
+            width: 10px;
+            height: 10px;
+            margin-top: 7px;
+            border-radius: 50%;
+            background: #ffc600;
+        }
+    </style>
 </head>
 
 <body>
     <div id="siteHeader"></div>
     <main class="container">
+        <!-- หัวข้อหน้า -->
         <header class="page-heading">
-            <div class="breadcrumb"><a href="index.html">หน้าแรก</a> / ข่าวและกำหนดการ</div>
+            <div class="breadcrumb">
+                <a href="index.html">หน้าแรก</a> / ข่าวและกำหนดการ
+            </div>
             <h1>ข้อมูลและกำหนดการสำคัญ</h1>
-            <p class="text-secondary mb-0">รวมทางเข้าถึงแหล่งข้อมูลทางการที่เกี่ยวข้องกับการศึกษาและงานทะเบียน</p>
+            <p class="text-secondary mb-0"> รวมทางเข้าถึงแหล่งข้อมูลทางการที่เกี่ยวข้องกับการศึกษาและงานทะเบียน </p>
         </header>
-        <div class="notice mb-4">ข้อมูลในหน้านี้เป็นลิงก์รวมไปยังเว็บไซต์ต้นทาง ไม่ได้ดึงประกาศแบบเรียลไทม์
-            กรุณาตรวจสอบวันที่และฉบับประกาศจากหน่วยงานก่อนใช้งาน</div>
+        <!-- หมายเหตุ -->
+        <div class="notice mb-4">
+            ข้อมูลในหน้านี้เป็นลิงก์รวมไปยังเว็บไซต์ต้นทาง
+            ไม่ได้ดึงประกาศแบบเรียลไทม์
+            กรุณาตรวจสอบวันที่และฉบับประกาศจากหน่วยงานก่อนใช้งาน
+        </div>
         <div class="row g-3">
+            <!-- เนื้อหาด้านซ้าย -->
             <div class="col-lg-8">
+                <!-- ปฏิทินการศึกษา -->
                 <section class="panel p-4 mb-3">
-                    <div class="d-flex gap-3"><span class="icon-box"><i data-lucide="calendar-days"></i></span>
-                        <div class="flex-grow-1"><span class="tag tag-yellow">กำหนดการ</span>
+                    <div class="d-flex gap-3">
+                        <span class="icon-box">
+                            <i data-lucide="calendar-days"></i>
+                        </span>
+                        <div class="flex-grow-1">
+                            <span class="tag tag-yellow">กำหนดการ</span>
                             <h2 class="h5 fw-bold mt-2">ปฏิทินการศึกษา</h2>
-                            <p class="text-secondary">ตรวจสอบช่วงเวลาลงทะเบียน วันเปิดภาคเรียน วันสอบ
-                                และกำหนดการสำคัญของแต่ละภาคเรียน</p><a href="services.html?category=ปฏิทิน"
+                            <p class="text-secondary">ตรวจสอบช่วงเวลาลงทะเบียน วันเปิดภาคเรียน วันสอบและกำหนดการสำคัญของแต่ละภาคเรียน</p>
+                            <a href="services.html?category=ปฏิทิน"
                                 class="btn btn-outline-dark btn-sm rounded-pill">ดูคู่มือที่เกี่ยวข้อง</a>
                         </div>
                     </div>
                 </section>
-                <section class="panel p-4 mb-3">
-                    <div class="d-flex gap-3"><span class="icon-box"><i data-lucide="megaphone"></i></span>
-                        <div class="flex-grow-1"><span class="tag tag-yellow">ประกาศ</span>
-                            <h2 class="h5 fw-bold mt-2">ประกาศจากกองทะเบียนและประมวลผล</h2>
-                            <p class="text-secondary">ตรวจสอบประกาศ คำชี้แจง และข่าวสารจากหน่วยงานโดยตรง</p><a
-                                href="https://regpr.msu.ac.th/" target="_blank"
-                                class="btn btn-msu btn-sm rounded-pill">เปิดเว็บไซต์กองทะเบียน <i
-                                    data-lucide="external-link"></i></a>
-                        </div>
+                <!-- ประกาศและระบบ REG -->
+                <div class="row g-3 news-row">
+                    <!-- ประกาศจากกองทะเบียน -->
+                    <div class="col-md-6">
+                        <section class="panel p-4 news-card">
+                            <div class="d-flex gap-3">
+                                <span class="icon-box">
+                                    <i data-lucide="megaphone"></i>
+                                </span>
+                                <div class="flex-grow-1 card-content">
+                                    <span class="tag tag-yellow"> ประกาศ </span>
+                                    <h2 class="h5 fw-bold mt-2"> ประกาศจากกองทะเบียนและประมวลผล </h2>
+                                    <p class="text-secondary"> ตรวจสอบประกาศ คำชี้แจง และข่าวสารจากหน่วยงานโดยตรง </p>
+                                    <a href="https://regpr.msu.ac.th/" target="_blank" rel="noopener noreferrer"
+                                        class="btn btn-msu btn-sm rounded-pill mt-auto"> เปิดเว็บไซต์กองทะเบียน <i data-lucide="external-link"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </section>
                     </div>
-                </section>
-                <section class="panel p-4">
-                    <div class="d-flex gap-3"><span class="icon-box"><i data-lucide="monitor"></i></span>
-                        <div class="flex-grow-1"><span class="tag tag-yellow">ระบบออนไลน์</span>
-                            <h2 class="h5 fw-bold mt-2">ระบบบริการการศึกษา REG</h2>
-                            <p class="text-secondary">
-                                เข้าสู่ระบบต้นทางเพื่อดำเนินการที่ต้องใช้บัญชีผู้ใช้หรือข้อมูลส่วนบุคคล</p><a
-                                href="https://reg.msu.ac.th/" target="_blank"
-                                class="btn btn-dark-soft btn-sm rounded-pill">เปิดระบบ REG <i
-                                    data-lucide="external-link"></i></a>
-                        </div>
+                    <!-- ระบบบริการการศึกษา REG -->
+                    <div class="col-md-6">
+                        <section class="panel p-4 news-card">
+                            <div class="d-flex gap-3">
+                                <span class="icon-box">
+                                    <i data-lucide="monitor"></i>
+                                </span>
+                                <div class="flex-grow-1 card-content">
+                                    <span class="tag tag-yellow"> ระบบออนไลน์ </span>
+                                    <h2 class="h5 fw-bold mt-2"> ระบบบริการการศึกษา REG </h2>
+                                    <p class="text-secondary"> เข้าสู่ระบบต้นทางเพื่อดำเนินการที่ต้องใช้บัญชีผู้ใช้หรือข้อมูลส่วนบุคคล </p>
+                                    <a href="https://reg.msu.ac.th/" target="_blank" rel="noopener noreferrer"
+                                        class="btn btn-dark-soft btn-sm rounded-pill mt-auto">เปิดระบบ REG<i
+                                            data-lucide="external-link"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </section>
                     </div>
+                </div>
+
+                <!-- ปฏิทินรายเดือน -->
+                <section class="panel p-4 mt-3">
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                        <button type="button" id="calPrev" class="btn btn-outline-dark btn-sm rounded-pill px-3"
+                            aria-label="เดือนก่อนหน้า">&lsaquo;</button>
+                        <h2 id="calTitle" class="h5 fw-bold mb-0" aria-live="polite"></h2>
+                        <button type="button" id="calNext" class="btn btn-outline-dark btn-sm rounded-pill px-3"
+                            aria-label="เดือนถัดไป">&rsaquo;</button>
+                    </div>
+                    <div id="calGrid" class="calendar-grid"></div>
+                    <ul id="calEvents" class="list-unstyled small text-secondary mt-3 mb-0"></ul>
                 </section>
             </div>
-            <aside class="col-lg-4">
-                <div class="panel p-4">
-                    <h2 class="h6 fw-bold">แนะนำให้ตรวจสอบเป็นประจำ</h2>
+
+            <!-- แถบด้านขวา -->
+            <aside class="col-lg-4 d-flex flex-column">
+
+                <!-- แนะนำให้ตรวจสอบเป็นประจำ -->
+                <div class="panel p-4 mb-3">
+                    <h2 class="h6 fw-bold">
+                        <i data-lucide="clipboard-check"></i>
+                        แนะนำให้ตรวจสอบเป็นประจำ
+                    </h2>
                     <ul class="text-secondary small ps-3 mb-0">
                         <li class="mb-2">กำหนดการลงทะเบียนและเพิ่ม-ถอน</li>
                         <li class="mb-2">กำหนดการสอบและวันหยุด</li>
@@ -65,14 +193,114 @@
                         <li>ประกาศหรือแนวปฏิบัติฉบับล่าสุด</li>
                     </ul>
                 </div>
+
+                <!-- กำหนดการด้านขวา -->
+                <div class="panel p-4 flex-grow-1 schedule-panel">
+                    <h2 class="h6 fw-bold mb-3">
+                        <i data-lucide="calendar-days"></i> กำหนดการ
+                    </h2>
+                    <div class="schedule-side">
+                        <div class="schedule-side-item">
+                            <span class="schedule-dot"></span>
+                            <div>
+                                <strong>การลงทะเบียนเรียน</strong>
+                                <p class="text-secondary small mb-0"> ตรวจสอบช่วงเวลาลงทะเบียน </p>
+                            </div>
+                        </div>
+                        <div class="schedule-side-item">
+                            <span class="schedule-dot"></span>
+                            <div>
+                                <strong>การเพิ่ม-ถอนรายวิชา</strong>
+                                <p class="text-secondary small mb-0"> ตรวจสอบกำหนดการเพิ่มและถอนรายวิชา </p>
+                            </div>
+                        </div>
+                        <div class="schedule-side-item">
+                            <span class="schedule-dot"></span>
+                            <div>
+                                <strong>กำหนดการสอบ</strong>
+                                <p class="text-secondary small mb-0"> ตรวจสอบวันสอบกลางภาคและปลายภาค </p>
+                            </div>
+                        </div>
+                        <div class="schedule-side-item">
+                            <span class="schedule-dot"></span>
+                            <div>
+                                <strong>การสำเร็จการศึกษา</strong>
+                                <p class="text-secondary small mb-0"> ตรวจสอบกำหนดการยื่นเรื่องสำเร็จการศึกษา </p>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="services.html?category=ปฏิทิน"
+                        class="btn btn-outline-dark btn-sm rounded-pill mt-3 align-self-start"> ดูกำหนดการเพิ่มเติม <i data-lucide="arrow-right"></i>
+                    </a>
+                </div>
+
             </aside>
         </div>
     </main>
+    <!-- Footer -->
     <div id="siteFooter"></div>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
     <script src="assets/js/data.js"></script>
     <script src="assets/js/app.js"></script>
+    <script>
+        (function () {
+            // ใส่กำหนดการจริงจากประกาศของกองทะเบียนที่นี่ รูปแบบ "ปี-เดือน-วัน": "ชื่อกิจกรรม"
+            // ตัวอย่างรูปแบบ:  "YYYY-MM-DD": "ชื่อกิจกรรม",
+            const events = {};
+
+            const title = document.getElementById("calTitle");
+            const grid = document.getElementById("calGrid");
+            const list = document.getElementById("calEvents");
+            const today = new Date();
+            let view = new Date(today.getFullYear(), today.getMonth(), 1);
+
+            function addCell(text, className) {
+                const cell = document.createElement("div");
+                cell.className = className;
+                cell.textContent = text;
+                grid.appendChild(cell);
+            }
+
+            function render() {
+                const year = view.getFullYear();
+                const month = view.getMonth();
+                const firstDay = new Date(year, month, 1).getDay();
+                const days = new Date(year, month + 1, 0).getDate();
+
+                title.textContent = view.toLocaleDateString("th-TH", { month: "long", year: "numeric" });
+                grid.innerHTML = "";
+                list.innerHTML = "";
+
+                ["อา", "จ", "อ", "พ", "พฤ", "ศ", "ส"].forEach(d => addCell(d, "calendar-weekday"));
+                for (let i = 0; i < firstDay; i++) addCell("", "");
+
+                for (let day = 1; day <= days; day++) {
+                    const key = year + "-" + String(month + 1).padStart(2, "0") + "-" + String(day).padStart(2, "0");
+                    let className = "calendar-day";
+                    if (new Date(year, month, day).toDateString() === today.toDateString()) className += " is-today";
+                    if (events[key]) {
+                        className += " has-event";
+                        const item = document.createElement("li");
+                        item.textContent = day + " — " + events[key];
+                        list.appendChild(item);
+                    }
+                    addCell(day, className);
+                }
+            }
+
+            document.getElementById("calPrev").addEventListener("click", () => {
+                view = new Date(view.getFullYear(), view.getMonth() - 1, 1);
+                render();
+            });
+            document.getElementById("calNext").addEventListener("click", () => {
+                view = new Date(view.getFullYear(), view.getMonth() + 1, 1);
+                render();
+            });
+
+            render();
+        })();
+    </script>
 </body>
 
 </html>
