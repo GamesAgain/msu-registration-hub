@@ -24,7 +24,6 @@
 (function () {
     const header = document.getElementById("siteHeader");
     if (!header) return;
-
     Object.assign(header.style, {
         position: "fixed",
         top: "0",

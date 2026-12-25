@@ -1079,13 +1079,11 @@ a:hover {
     background-position: center;
     background-size: 100% 100%;
 }
-
 /* ให้ข้อความและปุ่มอยู่เหนือลวดลายพื้นหลังเสมอ */
 .finder-card > * {
     position: relative;
     z-index: 2;
 }
-
 /*-------SMART SERVICE FINDER---------*/
 .finder-eyebrow {
     display: inline-flex;
@@ -1147,7 +1145,6 @@ a:hover {
     margin: 0;
     color: #4b5563;
 }
-
 /*-------ปุ่มเริ่มต้นใช้งาน Smart Service Finder-------*/
 .btn-finder {
     display: inline-flex;
@@ -1157,14 +1154,13 @@ a:hover {
     padding: 10px 28px;
     background: #ffd426;
     border: 1px solid #ffd426;
-    border-radius: 999px;
+    border-radius: 300px;
     color: #1f2228;
     font-weight: 700;
     font-size: 16px;
     box-shadow: 0 8px 20px rgba(255, 212, 38, .35);
     transition: transform .2s, background-color .2s, box-shadow .2s;
 }
-
 /*------เอฟเฟคเอาเมาส์ชี้ปุ่ม-------*/
 .btn-finder:hover {
     background: #f5c400;
@@ -1184,15 +1180,15 @@ a:hover {
         min-height: 400px;
         padding: 26px 22px;
     }
+}
     .finder-title {
         max-width: 78%;
     }
-}
+
 @media (prefers-reduced-motion: reduce) {
     .btn-finder {
         transition: none;
     }
-
 /* กำหนดการด้านขวาหน้าข่าว */
 .schedule-side {
     display: flex;
@@ -1221,7 +1217,7 @@ a:hover {
 #siteHeader {
     position: sticky;
     top: 0;
-    z-index: 1030;       
+    z-index: 1030;       /* ให้อยู่เหนือการ์ดและเนื้อหา */
     background: #fff;    
 }
 }
