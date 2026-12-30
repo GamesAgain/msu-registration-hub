@@ -21,6 +21,12 @@
     font-weight: 700;
     font-display: swap
 }
+    .nav-link,
+    .nav-link:hover,
+    .nav-link:focus,
+    .nav-link:active {
+    text-decoration: none !important;
+}
 
 :root {
     --msu-yellow: #fdc400;
@@ -1158,8 +1164,9 @@ a:hover {
     color: #1f2228;
     font-weight: 700;
     font-size: 16px;
-    box-shadow: 0 8px 20px rgba(255, 212, 38, .35);
+    shadow: 0 4px 12px rgba(31, 36, 45, .08);
     transition: transform .2s, background-color .2s, box-shadow .2s;
+
 }
 /*------เอฟเฟคเอาเมาส์ชี้ปุ่ม-------*/
 .btn-finder:hover {
@@ -1167,8 +1174,9 @@ a:hover {
     border-color: #f5c400;
     color: #1a1d22;
     transform: translateY(-2px);
-    box-shadow: 0 10px 24px rgba(245, 196, 0, .42);
+    shadow: 0 6px 18px rgba(31, 36, 45, .12);
     text-decoration: none;
+
 }
 .btn-finder svg {
     width: 20px;
@@ -1180,15 +1188,15 @@ a:hover {
         min-height: 400px;
         padding: 26px 22px;
     }
-}
     .finder-title {
         max-width: 78%;
     }
-
+}
 @media (prefers-reduced-motion: reduce) {
     .btn-finder {
         transition: none;
     }
+}
 /* กำหนดการด้านขวาหน้าข่าว */
 .schedule-side {
     display: flex;
@@ -1214,10 +1222,83 @@ a:hover {
     border-radius: 50%;
     background: #e8b900;
 }
+/* สีพื้นหลังกล่องแนะนำให้ตรวจสอบเป็นประจำ */
+.recommend-panel {
+    background-color: #fffbe6;
+    border: 1px solid #ffe58f;
+}
+
+/* กล่องสี่เหลี่ยมสีขาวรองหลังแต่ละรายการใน "แนะนำให้ตรวจสอบเป็นประจำ" */
+.recommend-panel ul {
+    list-style: none;        /* เอาจุด bullet เดิมออกให้ดูสะอาดขึ้น */
+    padding-left: 0 !important;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;               /* ระยะห่างระหว่างกล่อง */
+}
+
+.recommend-panel ul li {
+    color: #0c0a16; 
+    background-color: #ffffff;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid #ffe58f;
+    margin-bottom: 0 !important;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* เพิ่มจุดสีเหลืองหน้าข้อความแทน bullet เดิม */
+.recommend-panel ul li::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: #ffc600;
+    flex-shrink: 0;
+}
+
+/* กำหนดการด้านขวา: ยืดให้ยาวสุดเท่าคอลัมน์ซ้าย + ใส่สีพื้นหลัง */
+.schedule-panel {
+    display: flex;
+    flex-direction: column;
+    background-color: #f8f9fa;
+    border: 1px solid #e5e7eb;
+}
+
+.schedule-panel .schedule-side {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    gap: 12px;               /* ระยะห่างระหว่างกล่อง */
+}
+
+/* กล่องสี่เหลี่ยมสีขาวรองหลังแต่ละรายการใน "กำหนดการด้านขวา" */
+.schedule-panel .schedule-side-item {
+    display: flex;
+    gap: 12px;
+    background-color: #ffffff;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+}
+
+.schedule-panel .schedule-dot {
+    flex: 0 0 10px;
+    width: 10px;
+    height: 10px;
+    margin-top: 7px;
+    border-radius: 50%;
+    background: #ffd849;
+}
+
 #siteHeader {
     position: sticky;
     top: 0;
     z-index: 1030;       /* ให้อยู่เหนือการ์ดและเนื้อหา */
     background: #fff;    
-}
 }

@@ -12,6 +12,7 @@
         .news-card {
             height: 100%;
         }
+
         /* จัดความสูงการ์ดให้เท่ากัน */
         .news-card .card-content {
             display: flex;
@@ -19,38 +20,127 @@
             align-items: flex-start;
             height: 100%;
         }
+
         /* เว้นระยะระหว่างการ์ด */
         .news-row {
             row-gap: 16px;
         }
 
         /* ปฏิทิน */
+        .calendar-panel {
+            background:
+                linear-gradient(rgba(16, 20, 26, 0.251), rgba(16, 20, 26, .74)),
+                url('assets/img/calendar-background.jpg') center 80%/ cover no-repeat;
+            border: 3px solid #ffffff;
+            box-shadow: 0 14px 32px rgba(0, 0, 0, .2);
+            color: #ffffff;
+        }
+
+        .calendar-header-row {
+            min-height: 42px;
+        }
+        /*คำว่าวันนี้ใต้วันที่*/
+        .calendar-top-date {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: .01em;
+            
+        }
+
+        /* ปรับความยาวและขนาดปุ่มลูกศรซ้าย-ขวา */
+        .cal-nav-btn {
+            min-width: 72px;
+            height: 38px;
+            font-size: 1.35rem;
+            line-height: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ล็อกความกว้างวันที่ ปุ่มซ้ายขวาจะอยู่กับที่ */
+        .calendar-top-date {
+            width: 240px;
+            flex: 0 0 240px;
+            white-space: nowrap;
+        }
+
+        /* ปรับขนาดป้าย "วันนี้" เมื่ออยู่ใต้วันที่ */
+        #calTodayBadge {
+            font-size: 0.95rem;
+            padding: 2px 10px;
+        }
+
+        .calendar-frame {
+            border: 2px solid #cfd5de;
+            border-radius: 16px;
+            background: #cfd5de;
+            overflow: hidden;
+        }
+
         .calendar-grid {
             display: grid;
             grid-template-columns: repeat(7, minmax(0, 1fr));
-            gap: 6px;
+            grid-template-rows: 38px repeat(6, 52px);
+            gap: 1px;
             text-align: center;
         }
+
         .calendar-weekday {
+            display: flex;
+            align-items: center;
+            justify-content: center;
             font-size: .85rem;
             font-weight: 700;
-            color: #6c757d;
-            padding: 4px 0;
+            color: #1f242d;
+            background: #f8f9fa;
         }
+
+        .calendar-empty {
+            background: #ffffff;
+        }
+
         .calendar-day {
-            min-height: 52px;
+            width: 100%;
+            height: 100%;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            border: 1px solid #ececec;
-            border-radius: 12px;
+            border: 0;
+            border-radius: 0;
+            background: #ffffff;
+            color: #212529;
+            /*สีตัวอักษร*/
+            padding: 0;
+            cursor: pointer;
+            font: inherit;
+            font-weight: 600;
+            transition: background-color .15s;
         }
+
+        .calendar-day:hover {
+            background: #fff8d6;
+        }
+
         .calendar-day.is-today {
-            background: #ffc600;
-            border-color: #ffc600;
+            background: hsl(47, 86%, 72%);
             font-weight: 700;
+
         }
+
+        .calendar-day.is-selected {
+            background: #ffe58f;
+            font-weight: 700;
+            box-shadow: inset 0 0 0 2.5px #212529;
+        }
+
+        .calendar-day.is-today.is-selected {
+            background: #ffe58f;
+            box-shadow: inset 0 0 0 2.5px #212529;
+        }
+
         .calendar-day.has-event::after {
             content: "";
             width: 6px;
@@ -60,29 +150,303 @@
             background: #212529;
         }
 
-        /* กำหนดการด้านขวา: ยืดให้ยาวสุดเท่าคอลัมน์ซ้าย */
+        .calendar-selected-box {
+            background: rgba(255, 255, 255, .96);
+            border: 2px solid #ffffff;
+            border-radius: 14px;
+            padding: 14px 16px;
+            margin-top: 14px;
+        }
+
+        /* สีพื้นหลังกล่องแนะนำให้ตรวจสอบเป็นประจำ */
+        .recommend-panel {
+            background-color: #ffc600;
+            border: 1px solid #ffd849;
+        }
+
+        /* กำหนดการด้านขวา: ยืดให้ยาวสุดเท่าคอลัมน์ซ้าย + ใส่สีพื้นหลัง */
         .schedule-panel {
             display: flex;
             flex-direction: column;
+            background-color: #6f6f6f;
+            border: 1px solid #6f6f6f;
         }
+
         .schedule-panel .schedule-side {
             flex: 1;
             display: flex;
             flex-direction: column;
-            justify-content: space-evenly; /* กระจายรายการให้เต็มความสูง */
+            justify-content: space-evenly;
             gap: 16px;
         }
+
         .schedule-panel .schedule-side-item {
             display: flex;
             gap: 12px;
         }
+
         .schedule-panel .schedule-dot {
             flex: 0 0 10px;
             width: 10px;
             height: 10px;
             margin-top: 7px;
             border-radius: 50%;
-            background: #ffc600;
+            background: #ffd849;
+        }
+
+        /* พื้นขาวก้อนเดียวรองตัวหนังสือ โดยยังเห็นสีพื้นหลังรอบนอก */
+        aside .recommend-panel,
+        aside .schedule-panel {
+            position: relative;
+            isolation: isolate;
+        }
+
+        aside .recommend-panel::before,
+        aside .schedule-panel::before {
+            content: "";
+            position: absolute;
+            inset: 15px;
+            background: #ffffff;
+            border-radius: 12px;
+            z-index: -1;
+        }
+
+        /* ขยับหัวข้อ "กำหนดการ" และไอคอน */
+        aside .schedule-panel h2 {
+            position: relative;
+            left: 10px;
+            top: 20px;
+        }
+
+        /* ขยับปุ่ม "ดูกำหนดการเพิ่มเติม" */
+        /* aside .schedule-panel .btn {
+            position: relative;
+            left: 5px;     
+            top: 200px;  
+        }*/
+        /*ขยับกรอบขาวช่องกำหนดการ*/
+        aside .schedule-panel::before {
+            inset: 25px 16px;
+            /* บน-ล่าง, ซ้าย-ขวา */
+        }
+
+        /* เรียงรายการใต้ "กำหนดการ" ให้ชิดเป็นระเบียบ */
+        aside .schedule-panel .schedule-side {
+            flex: 0 0 auto;
+            /* ไม่ยืดรายการเต็มกล่อง */
+            justify-content: flex-start;
+            /* เรียงจากบนลงล่าง */
+            top: 30px;
+            /* ขยับลงจากหัวข้อ */
+            gap: 15px;
+            /* ระยะห่างระหว่างรายการ */
+            margin-top: 15px;
+        }
+
+
+        /* ===== จุดกำหนดการบนปฏิทิน: ปรับขนาดและตำแหน่งตรงนี้ ===== */
+        .calendar-grid {
+            --dot-size: 8px;
+            /* ขนาดจุด */
+            --dot-bottom: 7px;
+            /* ความสูงจากขอบล่างช่อง (มาก = จุดขึ้นบน) */
+            --dot-x: 0px;
+            /* เลื่อนซ้าย-ขวา (บวก = ขวา, ลบ = ซ้าย) */
+            --dot-gap: 4px;
+            /* ระยะห่างระหว่างจุด */
+        }
+
+        .calendar-day {
+            position: relative;
+        }
+
+        .event-dots {
+            position: absolute;
+            left: 50%;
+            bottom: var(--dot-bottom);
+            transform: translateX(calc(-50% + var(--dot-x)));
+            display: flex;
+            gap: var(--dot-gap);
+        }
+
+        .event-dot {
+            width: var(--dot-size);
+            height: var(--dot-size);
+            border-radius: 50%;
+        }
+
+        /* ===== ขนาดปฏิทินตายตัว และตำแหน่งตัวเลข ===== */
+        .calendar-header-row {
+            height: 60px;
+            /* หัวปฏิทินสูงคงที่ */
+        }
+
+        .calendar-grid {
+            height: 356px;
+            /* ความสูงตารางคงที่ */
+            grid-template-rows: 38px;
+            /* แถวชื่อวัน */
+            grid-auto-rows: 1fr;
+            /* แถววันที่แบ่งพื้นที่เท่ากัน */
+        }
+
+        .calendar-day {
+            padding: 0 0 12px;
+            /* เลขมาก = ตัวเลขสูงขึ้น */
+        }
+
+        .calendar-selected-box {
+            height: 120px;
+            /* กล่องกำหนดการใต้ปฏิทินสูงคงที่ */
+            overflow-y: auto;
+            /* รายการเยอะให้เลื่อนดูในกล่อง */
+        }
+
+        /* ===== ตารางปฏิทินแบบน่ารัก (ลบทั้งบล็อกนี้เพื่อกลับแบบเดิม) ===== */
+        .calendar-frame {
+            background: rgba(255, 255, 255, .92);
+            border: 0;
+            border-radius: 20px;
+            padding: 8px;
+        }
+
+        .calendar-grid {
+            gap: 6px;
+        }
+
+        .calendar-weekday {
+            background: #ffe58f;
+            color: #100d01;
+            border-radius: 999px;
+        }
+
+        .calendar-empty {
+            background: transparent;
+        }
+
+        .calendar-day {
+            border-radius: 14px;
+            box-shadow: 0 3px 0 #f1e2ad;
+            transition: transform .15s, background-color .15s;
+        }
+
+        .calendar-day:hover {
+            transform: translateY(-2px);
+        }
+
+        .calendar-day.is-today,
+        .calendar-day.is-today.is-selected {
+            box-shadow: 0 3px 0 #cd9d00; /*เงาใต้ช่องวันปัจจุบัน*/
+        }
+
+        .calendar-day.is-selected,
+        .calendar-day.is-today.is-selected {
+            box-shadow: inset 0 0 0 2.5px #212529;/*เส้นกรอบวันที่ในตารางเวลาเลือก*/
+        }
+
+        @media (max-width: 767px) {
+            .calendar-frame {
+                padding: 5px;
+            }
+
+            .calendar-grid {
+                gap: 3px;
+            }
+
+            .calendar-day {
+                border-radius: 10px;
+            }
+        }
+
+        /* ===== สีวันนี้ และสีวันจันทร์-ศุกร์ (แก้สีที่นี่) ===== */
+        .calendar-day.is-today,
+        .calendar-day.is-today.is-selected {
+            background: #ffe58f;
+            /* สีพื้นวันนี้ */
+            color: #212529;
+            /* สีตัวเลขวันนี้ */
+        }
+        .calendar-day.is-today.is-selected {
+            box-shadow: inset 0 0 0 2px #000000c3; /*เส้นกรอบช่องวันที่*/
+        }
+
+        .calendar-grid>.calendar-weekday:nth-child(2) {
+            background: #fff176;
+        }
+        .calendar-grid>.calendar-weekday:nth-child(3) {
+            background: #ffc1d6;
+        }
+        .calendar-grid>.calendar-weekday:nth-child(4) {
+            background: #c5e8b0;
+        }
+        .calendar-grid>.calendar-weekday:nth-child(5) {
+            background: #ffd0a1;
+        }
+        .calendar-grid>.calendar-weekday:nth-child(6) {
+            background: #bfe3ff;
+        }
+        .calendar-grid>.calendar-weekday:nth-child(7) {
+            background: #dcc9f5;
+        }
+        .calendar-grid>.calendar-weekday:nth-child(1) {
+            background: #ffb3b3;
+        }
+        /* ยกปฏิทินขึ้นในกรอบพื้นหลัง */
+        .calendar-panel {
+            padding-top: 20px !important;
+            /* เลขน้อย = ยกขึ้น */
+        }
+
+        .calendar-header-row {
+            height: 52px;
+            /* ความสูงแถบวันที่ */
+            margin-bottom: 8px !important;
+            /* ระยะจากวันที่ถึงตาราง */
+        }
+
+        /* ===== มือถือ (จอกว้างไม่เกิน 767px) ===== */
+        @media (max-width: 767px) {
+            .calendar-panel {
+                padding: 12px !important;
+            }
+
+            .calendar-header-row {
+                gap: 8px !important;
+            }
+
+            .calendar-top-date {
+                font-size: 1rem;
+                white-space: nowrap;
+                /* วันที่อยู่บรรทัดเดียว */
+                padding: 0 !important;
+                flex: 1;
+            }
+
+            .cal-nav-btn {
+                min-width: 44px;
+                /* ปุ่มลูกศรเล็กลง แต่ยังกดง่าย */
+                height: 44px;
+            }
+
+            aside .recommend-panel,
+            aside .schedule-panel {
+                padding: 24px !important;
+            }
+
+            aside .recommend-panel::before,
+            aside .schedule-panel::before {
+                inset: 12px;
+            }
+
+            aside .schedule-panel h2,
+            aside .schedule-panel .btn {
+                position: static;
+                /* ยกเลิกการขยับที่ตั้งไว้สำหรับจอคอม */
+            }
+
+            aside .schedule-panel .btn {
+                align-self: center !important;
+            }
         }
     </style>
 </head>
@@ -93,7 +457,8 @@
         <!-- หัวข้อหน้า -->
         <header class="page-heading">
             <div class="breadcrumb">
-                <a href="index.html">หน้าแรก</a> / ข่าวและกำหนดการ
+                <a href="index.html" class="nav-link text-decoration-none">
+                <i data-lucide="home"></i>หน้าแรก</a>/ ข่าวและกำหนดการ
             </div>
             <h1>ข้อมูลและกำหนดการสำคัญ</h1>
             <p class="text-secondary mb-0"> รวมทางเข้าถึงแหล่งข้อมูลทางการที่เกี่ยวข้องกับการศึกษาและงานทะเบียน </p>
@@ -116,7 +481,8 @@
                         <div class="flex-grow-1">
                             <span class="tag tag-yellow">กำหนดการ</span>
                             <h2 class="h5 fw-bold mt-2">ปฏิทินการศึกษา</h2>
-                            <p class="text-secondary">ตรวจสอบช่วงเวลาลงทะเบียน วันเปิดภาคเรียน วันสอบและกำหนดการสำคัญของแต่ละภาคเรียน</p>
+                            <p class="text-secondary">ตรวจสอบช่วงเวลาลงทะเบียน วันเปิดภาคเรียน
+                                วันสอบและกำหนดการสำคัญของแต่ละภาคเรียน</p>
                             <a href="services.html?category=ปฏิทิน"
                                 class="btn btn-outline-dark btn-sm rounded-pill">ดูคู่มือที่เกี่ยวข้อง</a>
                         </div>
@@ -136,7 +502,8 @@
                                     <h2 class="h5 fw-bold mt-2"> ประกาศจากกองทะเบียนและประมวลผล </h2>
                                     <p class="text-secondary"> ตรวจสอบประกาศ คำชี้แจง และข่าวสารจากหน่วยงานโดยตรง </p>
                                     <a href="https://regpr.msu.ac.th/" target="_blank" rel="noopener noreferrer"
-                                        class="btn btn-msu btn-sm rounded-pill mt-auto"> เปิดเว็บไซต์กองทะเบียน <i data-lucide="external-link"></i>
+                                        class="btn btn-msu btn-sm rounded-pill mt-auto"> เปิดเว็บไซต์กองทะเบียน <i
+                                            data-lucide="external-link"></i>
                                     </a>
                                 </div>
                             </div>
@@ -152,7 +519,8 @@
                                 <div class="flex-grow-1 card-content">
                                     <span class="tag tag-yellow"> ระบบออนไลน์ </span>
                                     <h2 class="h5 fw-bold mt-2"> ระบบบริการการศึกษา REG </h2>
-                                    <p class="text-secondary"> เข้าสู่ระบบต้นทางเพื่อดำเนินการที่ต้องใช้บัญชีผู้ใช้หรือข้อมูลส่วนบุคคล </p>
+                                    <p class="text-secondary">
+                                        เข้าสู่ระบบต้นทางเพื่อดำเนินการที่ต้องใช้บัญชีผู้ใช้หรือข้อมูลส่วนบุคคล </p>
                                     <a href="https://reg.msu.ac.th/" target="_blank" rel="noopener noreferrer"
                                         class="btn btn-dark-soft btn-sm rounded-pill mt-auto">เปิดระบบ REG<i
                                             data-lucide="external-link"></i>
@@ -164,16 +532,28 @@
                 </div>
 
                 <!-- ปฏิทินรายเดือน -->
-                <section class="panel p-4 mt-3">
-                    <div class="d-flex align-items-center justify-content-between mb-3">
-                        <button type="button" id="calPrev" class="btn btn-outline-dark btn-sm rounded-pill px-3"
+                <section class="panel p-4 mt-3 calendar-panel">
+                    <div class="d-flex align-items-center justify-content-center gap-3 mb-3 calendar-header-row">
+                        <button type="button" id="calPrev"
+                            class="btn btn-light btn-sm rounded-pill border flex-shrink-0 cal-nav-btn"
                             aria-label="เดือนก่อนหน้า">&lsaquo;</button>
-                        <h2 id="calTitle" class="h5 fw-bold mb-0" aria-live="polite"></h2>
-                        <button type="button" id="calNext" class="btn btn-outline-dark btn-sm rounded-pill px-3"
+                        <h2 class="h5 fw-bold mb-0 text-center calendar-top-date d-flex flex-column align-items-center justify-content-center px-3"
+                            aria-live="polite">
+                            <span id="calTitle"></span>
+                            <span id="calTodayBadge" class="tag tag-yellow mt-1 d-none">วันนี้</span>
+                        </h2>
+                        <button type="button" id="calNext"
+                            class="btn btn-light btn-sm rounded-pill border flex-shrink-0 cal-nav-btn"
                             aria-label="เดือนถัดไป">&rsaquo;</button>
                     </div>
-                    <div id="calGrid" class="calendar-grid"></div>
-                    <ul id="calEvents" class="list-unstyled small text-secondary mt-3 mb-0"></ul>
+                    <div class="calendar-frame">
+                        <div id="calGrid" class="calendar-grid"></div>
+                    </div>
+                    <div class="calendar-selected-box" aria-live="polite">
+                        <div class="fw-bold text-dark">กำหนดการ</div>
+                        <div id="calSelectedDetail" class="small text-secondary mt-1"></div>
+                        <ul id="calEvents" class="list-unstyled small text-secondary mt-2 mb-0"></ul>
+                    </div>
                 </section>
             </div>
 
@@ -181,7 +561,7 @@
             <aside class="col-lg-4 d-flex flex-column">
 
                 <!-- แนะนำให้ตรวจสอบเป็นประจำ -->
-                <div class="panel p-4 mb-3">
+                <div class="panel p-4 mb-3 recommend-panel">
                     <h2 class="h6 fw-bold">
                         <i data-lucide="clipboard-check"></i>
                         แนะนำให้ตรวจสอบเป็นประจำ
@@ -229,11 +609,12 @@
                             </div>
                         </div>
                     </div>
+                    <!--
                     <a href="services.html?category=ปฏิทิน"
-                        class="btn btn-outline-dark btn-sm rounded-pill mt-3 align-self-start"> ดูกำหนดการเพิ่มเติม <i data-lucide="arrow-right"></i>
-                    </a>
+                        class="btn btn-outline-dark btn-sm rounded-pill mt-3 align-self-start"> ดูกำหนดการเพิ่มเติม <i
+                        data-lucide="arrow-right"></i>
+                    /a>-->
                 </div>
-
             </aside>
         </div>
     </main>
@@ -245,59 +626,113 @@
     <script src="assets/js/app.js"></script>
     <script>
         (function () {
-            // ใส่กำหนดการจริงจากประกาศของกองทะเบียนที่นี่ รูปแบบ "ปี-เดือน-วัน": "ชื่อกิจกรรม"
-            // ตัวอย่างรูปแบบ:  "YYYY-MM-DD": "ชื่อกิจกรรม",
-            const events = {};
+            // ===== ข้อมูลกำหนดการ (กรอกที่เดียว แสดงทั้งปฏิทินและกล่องด้านขวา) =====
+            // สองรายการนี้เป็นตัวอย่าง ไม่ใช่กำหนดการจริง
+            const SAMPLE = [
+                { date: "2026-12-29", title: "กิจกรรมตัวอย่าง 1", detail: "รายละเอียดตัวอย่าง", color: "#ff5500" },
+                { date: "2026-12-30", title: "กิจกรรมตัวอย่าง 2", detail: "รายละเอียดตัวอย่าง", color: "#1a73e8" }
+            ];
+            const STORE_KEY = "msuHubEventsV1"; // ฝั่งแอดมินจะบันทึกลงชื่อนี้
 
-            const title = document.getElementById("calTitle");
-            const grid = document.getElementById("calGrid");
-            const list = document.getElementById("calEvents");
-            const today = new Date();
-            let view = new Date(today.getFullYear(), today.getMonth(), 1);
+            function getEvents() {
+                try {
+                    const saved = JSON.parse(localStorage.getItem(STORE_KEY));
+                    if (Array.isArray(saved)) return saved;
+                } catch (e) { /* อ่านไม่ได้ ใช้ตัวอย่างแทน */ }
+                return SAMPLE;
+            }
 
-            function addCell(text, className) {
-                const cell = document.createElement("div");
-                cell.className = className;
-                cell.textContent = text;
-                grid.appendChild(cell);
+            const $ = id => document.getElementById(id);
+            const grid = $("calGrid");
+            const side = document.querySelector(".schedule-panel .schedule-side");
+
+            const pad = n => String(n).padStart(2, "0");
+            const toKey = (y, m, d) => y + "-" + pad(m + 1) + "-" + pad(d);
+            const now = new Date();
+            const todayKey = toKey(now.getFullYear(), now.getMonth(), now.getDate());
+            let view = new Date(now.getFullYear(), now.getMonth(), 1);
+            let selected = todayKey;
+
+            function el(tag, className, text) {
+                const node = document.createElement(tag);
+                if (className) node.className = className;
+                if (text !== undefined) node.textContent = text;
+                return node;
+            }
+
+            const thaiDate = key => new Date(key + "T00:00:00").toLocaleDateString("th-TH",
+                { day: "numeric", month: "long", year: "numeric" });
+
+            // รายการกำหนดการพร้อมจุดสี
+            function item(ev, heading) {
+                const row = el("div", "schedule-side-item d-flex gap-2");
+                const dot = el("span", "schedule-dot");
+                dot.style.cssText = "width:10px;height:10px;min-width:10px;border-radius:50%;margin-top:7px;background:" + (ev.color || "#ff5500");
+                const body = el("div");
+                body.append(el("strong", "", heading), el("p", "text-secondary small mb-0", ev.detail || ""));
+                row.append(dot, body);
+                return row;
             }
 
             function render() {
-                const year = view.getFullYear();
-                const month = view.getMonth();
-                const firstDay = new Date(year, month, 1).getDay();
-                const days = new Date(year, month + 1, 0).getDate();
+                const y = view.getFullYear(), m = view.getMonth();
+                const events = getEvents();
+                const first = new Date(y, m, 1).getDay();
+                const days = new Date(y, m + 1, 0).getDate();
 
-                title.textContent = view.toLocaleDateString("th-TH", { month: "long", year: "numeric" });
                 grid.innerHTML = "";
-                list.innerHTML = "";
+                ["อา", "จ", "อ", "พ", "พฤ", "ศ", "ส"].forEach(d => grid.append(el("div", "calendar-weekday", d)));
+                for (let i = 0; i < first; i++) grid.append(el("div", "calendar-empty"));
 
-                ["อา", "จ", "อ", "พ", "พฤ", "ศ", "ส"].forEach(d => addCell(d, "calendar-weekday"));
-                for (let i = 0; i < firstDay; i++) addCell("", "");
-
-                for (let day = 1; day <= days; day++) {
-                    const key = year + "-" + String(month + 1).padStart(2, "0") + "-" + String(day).padStart(2, "0");
-                    let className = "calendar-day";
-                    if (new Date(year, month, day).toDateString() === today.toDateString()) className += " is-today";
-                    if (events[key]) {
-                        className += " has-event";
-                        const item = document.createElement("li");
-                        item.textContent = day + " — " + events[key];
-                        list.appendChild(item);
+                for (let d = 1; d <= days; d++) {
+                    const key = toKey(y, m, d);
+                    const cell = el("button", "calendar-day", d);
+                    cell.type = "button";
+                    if (key === todayKey) cell.classList.add("is-today");
+                    if (key === selected) cell.classList.add("is-selected");
+                    const list = events.filter(e => e.date === key);
+                    cell.setAttribute("aria-label", thaiDate(key) + (list.length ? " มีกำหนดการ" : ""));
+                    if (list.length) {
+                        const dots = el("span", "event-dots");
+                        list.slice(0, 3).forEach(e => {
+                            const dot = el("span", "event-dot");
+                            dot.style.background = e.color || "#ff5500";
+                            dots.append(dot);
+                        });
+                        cell.append(dots);
                     }
-                    addCell(day, className);
+                    cell.addEventListener("click", () => { selected = key; render(); });
+                    grid.append(cell);
                 }
+                for (let i = first + days; i % 7 !== 0; i++) grid.append(el("div", "calendar-empty"));
+
+                // หัวปฏิทิน
+                const inView = selected.startsWith(y + "-" + pad(m + 1));
+                $("calTitle").textContent = inView ? thaiDate(selected)
+                    : view.toLocaleDateString("th-TH", { month: "long", year: "numeric" });
+                $("calTodayBadge")?.classList.toggle("d-none", selected !== todayKey || !inView);
+
+                // กล่องใต้ปฏิทิน: กำหนดการของวันที่เลือก
+                const detail = $("calSelectedDetail");
+                const chosen = inView ? events.filter(e => e.date === selected) : [];
+                detail.innerHTML = "";
+                if (chosen.length) chosen.forEach(e => detail.append(item(e, e.title)));
+                else detail.textContent = inView ? "ไม่มีกำหนดการในวันนี้" : "เลือกวันที่เพื่อดูกำหนดการ";
+                const oldList = $("calEvents");
+                if (oldList) oldList.innerHTML = "";
+
+                // กล่องด้านขวา: กำหนดการทั้งหมดของเดือนที่แสดง
+                if (!side) return;
+                side.innerHTML = "";
+                const month = events.filter(e => e.date.startsWith(y + "-" + pad(m + 1)))
+                    .sort((a, b) => a.date.localeCompare(b.date));
+                month.forEach(e => side.append(item(e, Number(e.date.slice(8)) + " — " + e.title)));
+                if (!month.length) side.append(el("p", "text-secondary small mb-0", "ไม่มีกำหนดการในเดือนนี้"));
             }
 
-            document.getElementById("calPrev").addEventListener("click", () => {
-                view = new Date(view.getFullYear(), view.getMonth() - 1, 1);
-                render();
-            });
-            document.getElementById("calNext").addEventListener("click", () => {
-                view = new Date(view.getFullYear(), view.getMonth() + 1, 1);
-                render();
-            });
-
+            $("calPrev").addEventListener("click", () => { view = new Date(view.getFullYear(), view.getMonth() - 1, 1); render(); });
+            $("calNext").addEventListener("click", () => { view = new Date(view.getFullYear(), view.getMonth() + 1, 1); render(); });
+            window.addEventListener("storage", e => { if (e.key === STORE_KEY) render(); });
             render();
         })();
     </script>
